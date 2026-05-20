@@ -17,3 +17,6 @@ jobs:
       - name: Validate commit messages
         if: github.event_name == 'pull_request'
         run: python3 scripts/check_commit_range.py --base origin/${{ github.base_ref }} --head HEAD
+      - name: Validate independent test handoff
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/check_test_handoff.py --base origin/${{ github.base_ref }} --branch HEAD

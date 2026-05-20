@@ -72,6 +72,14 @@ Git hook은 다음 파일을 사용한다.
 ./scripts/install_git_hooks.sh
 ```
 
+새 clone 환경에서는 다음 bootstrap 명령을 먼저 실행한다.
+
+```bash
+./scripts/bootstrap.sh
+```
+
+bootstrap은 `core.hooksPath=githooks`를 설정하고 기본 검증을 실행한다.
+
 hook 설치 상태 확인:
 
 ```bash
@@ -166,3 +174,12 @@ AI는 기본적으로 `main`에서 직접 작업하지 않는다. 권장 흐름�
 - `main` 병합 후 `./scripts/verify.sh`가 다시 통과하는지
 
 현재 병합 방식은 `--ff-only`다. fast-forward가 불가능하면 수동으로 rebase 또는 PR 흐름을 선택한다.
+
+## PR 하네스
+
+원격 리뷰와 스쿼시 머지는 `docs/engineering/pr-automation.md`를 따른다.
+
+```bash
+./scripts/open_pr.sh main
+./scripts/squash_merge_pr.sh <pr-number>
+```

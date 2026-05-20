@@ -22,6 +22,7 @@
 - `engineering/interface-contracts.md`: 현재 인터페이스 계약 상태와 1단계 요구사항 대비 차이
 - `engineering/commit-automation.md`: 커밋 메시지, Git hook, 작업 브랜치 정책
 - `engineering/test-and-merge-automation.md`: 독립 테스트 담당과 자동 병합 정책
+- `engineering/pr-automation.md`: PR 생성, 리뷰어 지정, 스쿼시 머지 정책
 - `engineering/artifact-tracking.md`: 작업 로그, 이미지, 오디오, 실행 기록 추적 정책
 - `engineering/data-model.md`: 동의, 샘플, 모델, 작업, 생성 오디오, 피드백, 감사 이벤트의 공통 용어
 - `engineering/local-development.md`: 로컬 실행과 검증 명령
