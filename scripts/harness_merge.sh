@@ -25,6 +25,7 @@ fi
 
 git switch "$source_branch"
 ./scripts/verify.sh
+python3 scripts/check_pr_plan.py --base "$main_branch" --branch "$source_branch"
 python3 scripts/check_test_handoff.py --base "$main_branch" --branch "$source_branch"
 
 git switch "$main_branch"

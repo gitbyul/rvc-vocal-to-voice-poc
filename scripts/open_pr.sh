@@ -27,6 +27,7 @@ if ! command -v gh >/dev/null 2>&1; then
 fi
 
 ./scripts/verify.sh
+python3 scripts/check_pr_plan.py --base "$base" --branch "$head"
 python3 scripts/check_test_handoff.py --base "$base" --branch "$head"
 
 git push -u origin "$head"

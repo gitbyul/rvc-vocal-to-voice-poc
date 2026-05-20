@@ -29,9 +29,13 @@ HARNESS_REVIEWERS="reviewer1,reviewer2" ./scripts/open_pr.sh main
 - 현재 브랜치가 base 브랜치가 아닌지
 - worktree가 깨끗한지
 - `./scripts/verify.sh` 통과
+- PR 범위에 `docs/exec-plans/completed/*.md` 실행 계획이 포함되어 있는지
+- PR 범위에 `docs/exec-plans/active/*.md`가 남아 있지 않은지
 - 독립 테스트 handoff 통과
 - 원격 브랜치 push
 - draft PR 생성
+
+계획 문서가 없는 PR은 최종 거절한다. 로컬 커밋 단계에서 우회했더라도 PR 단계의 `Validate PR execution plan` check가 실패한다.
 
 ## 스쿼시 머지
 
@@ -50,6 +54,8 @@ GitHub 저장소에는 다음 설정이 필요하다.
 - `main` 직접 push 금지
 - PR 필수
 - required status checks: `verify`
+- required status checks: `Validate PR execution plan`
+- required status checks: `Validate independent test handoff`
 - stale approval dismissal
 - squash merge만 허용
 - branch deletion 허용

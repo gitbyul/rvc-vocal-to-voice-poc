@@ -169,6 +169,8 @@ AI는 기본적으로 `main`에서 직접 작업하지 않는다. 권장 흐름�
 
 - 병합 전 worktree가 깨끗한지
 - 작업 브랜치에서 `./scripts/verify.sh`가 통과하는지
+- PR 또는 병합 범위에 completed 실행 계획이 있는지
+- active 실행 계획이 남아 있지 않은지
 - completed 실행 계획에 구현 담당과 테스트 담당이 분리되어 있는지
 - 테스트 명령과 통과 결과가 실행 계획에 기록되어 있는지
 - `main` 병합 후 `./scripts/verify.sh`가 다시 통과하는지

@@ -17,6 +17,7 @@
 - `python3 scripts/check_git_hooks.py`
 - `python3 scripts/check_artifacts.py`
 - `python3 scripts/check_secrets.py`
+- `python3 scripts/check_pr_plan.py --base main --branch <작업-브랜치>`
 - `python3 scripts/check_test_handoff.py --base main --branch <작업-브랜치>`
 - `python3 -m py_compile scripts/check_commit_message.py scripts/check_commit_ready.py scripts/check_git_hooks.py`
 
