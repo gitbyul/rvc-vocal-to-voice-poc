@@ -10,6 +10,7 @@
 - Phase 1 요구사항: `planning/phase-1-requirements_ko.md`
 - 아키텍처 규칙: `docs/engineering/architecture.md`
 - 인터페이스 계약: `docs/engineering/interface-contracts.md`
+- 커밋 자동화: `docs/engineering/commit-automation.md`
 - 개인정보, 동의, 권리: `docs/operations/privacy-consent-rights.md`
 - 활성 실행 계획: `docs/exec-plans/active/`
 - 기술 부채: `docs/gardening/debt-register.md`
@@ -24,6 +25,10 @@
 - 동의 기록, 음성 샘플, 보이스 모델, 생성 오디오, 감사 이벤트의 추적성을 보존한다.
 - 동의, 소유권, 모델 상태, 정책, 감사 검사를 우회하는 음성 학습 또는 생성 경로를 추가하지 않는다.
 - 문서만의 규칙보다 `scripts/`의 실행 가능한 검증을 우선한다.
+- 커밋 메시지는 Conventional Commits 구조를 따르며 설명과 본문은 한국어로 작성한다.
+- 기본적으로 `main` 직접 커밋을 피하고 작업 브랜치 또는 Git worktree에서 작업한다.
+- 커밋 전에는 unstaged/untracked 변경을 남기지 않는다.
+- 활성 실행 계획에는 `영향 파일` 섹션을 포함한다.
 
 ## 검증
 
@@ -34,3 +39,9 @@
 ```
 
 선택 의존성이 없어 어떤 검사를 실행할 수 없으면 최종 응답이나 실행 계획에 기록한다.
+
+커밋은 가능하면 다음 명령으로 수행한다.
+
+```bash
+./scripts/harness_commit.sh "docs(harness): 한국어 커밋 설명"
+```

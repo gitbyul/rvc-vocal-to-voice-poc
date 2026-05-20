@@ -1,0 +1,130 @@
+# 커밋 자동화 하네스
+
+이 문서는 AI가 커밋 과정에서 사람의 개입을 최소화하되, 잘못된 직접 커밋을 막기 위한 규칙을 정의한다. 제품 구현 기술 스택과는 별개로 Git 운영 하네스에만 적용한다.
+
+## 목표
+
+- AI가 커밋 메시지를 임의 형식으로 작성하지 못하게 한다.
+- 계획 없이 변경한 코드는 커밋하지 못하게 한다.
+- 실행 계획의 영향 범위를 벗어난 변경은 커밋하지 못하게 한다.
+- 기본 검증을 통과하지 못한 변경은 커밋하지 못하게 한다.
+- unstaged 또는 untracked 변경이 검증 결과를 오염시키지 못하게 한다.
+- `main` 브랜치 직접 커밋을 기본 차단하고, 별도 작업 브랜치 또는 Git worktree에서 작업하게 한다.
+- 사람이 매번 수동으로 커밋 메시지를 작성하거나 검증 명령을 기억하지 않아도 되게 한다.
+
+## Conventional Commits 규칙
+
+커밋 메시지는 Conventional Commits 1.0.0 구조를 따른다.
+
+```text
+<type>[optional scope]: <description>
+
+[optional body]
+
+[optional footer(s)]
+```
+
+이 저장소의 추가 규칙:
+
+- `type`은 소문자 영문으로 작성한다.
+- 허용 타입은 `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`다.
+- `scope`는 선택 사항이며 영문 소문자, 숫자, `-`만 허용한다.
+- `description`은 반드시 한국어를 포함해야 한다.
+- 본문을 작성할 경우 본문도 한국어를 포함해야 한다.
+- `BREAKING CHANGE:` 또는 `BREAKING-CHANGE:` 푸터를 사용할 수 있으며, 설명은 한국어를 포함해야 한다.
+- 예외적으로 `Refs: #123`, `Closes: #123`, `Reviewed-by: 이름` 같은 푸터 토큰은 허용한다.
+
+예시:
+
+```text
+docs(harness): 커밋 자동화 규칙을 추가
+```
+
+```text
+feat(workflow)!: 작업 브랜치 검증 흐름을 강제
+
+main 직접 커밋을 차단하고 활성 실행 계획이 있는 경우에만 커밋을 허용한다.
+
+BREAKING CHANGE: 기존 수동 커밋 흐름은 하네스 검증을 통과해야 한다.
+```
+
+## 기본 커밋 흐름
+
+1. 작업 브랜치 또는 Git worktree에서 작업한다.
+2. `docs/exec-plans/active/`에 실행 계획을 둔다.
+3. 실행 계획의 `영향 파일` 섹션에 변경 가능한 파일 범위를 적는다.
+4. 변경을 스테이징한다.
+5. unstaged 또는 untracked 변경이 남아 있지 않은지 확인한다.
+6. `./scripts/harness_commit.sh "<커밋 메시지>"`를 실행한다.
+7. 스크립트가 커밋 메시지, 브랜치 정책, 활성 계획, 영향 파일 범위, 기본 검증을 확인한다.
+8. 모든 검증이 통과하면 커밋한다.
+
+## Git hook
+
+Git hook은 다음 파일을 사용한다.
+
+- `githooks/pre-commit`: 커밋 전 브랜치 정책, 활성 계획, 기본 검증을 확인한다.
+- `githooks/commit-msg`: 커밋 메시지가 Conventional Commits와 한국어 규칙을 지키는지 확인한다.
+
+설치:
+
+```bash
+./scripts/install_git_hooks.sh
+```
+
+hook 설치 상태 확인:
+
+```bash
+python3 scripts/check_git_hooks.py --installed
+```
+
+## Git worktree 생성
+
+`main` 직접 작업을 피하려면 다음 명령으로 별도 작업 공간을 만든다.
+
+```bash
+./scripts/create_worktree.sh feat/rvc-upload
+```
+
+두 번째 인자로 원하는 경로를 지정할 수 있다.
+
+```bash
+./scripts/create_worktree.sh feat/rvc-upload ../ttl-rvc-feat-upload
+```
+
+## 우회 규칙
+
+우회는 기본값이 아니다. 필요한 경우 명시적으로 환경 변수를 지정한다.
+
+- `HARNESS_ALLOW_MAIN_COMMIT=1`: `main` 브랜치 직접 커밋 허용
+- `HARNESS_ALLOW_NO_PLAN=1`: 활성 실행 계획 없이 커밋 허용
+- `HARNESS_ALLOW_DIRTY_WORKTREE=1`: unstaged 또는 untracked 변경이 있는 상태에서 커밋 허용
+
+우회할 때는 `HARNESS_BYPASS_REASON`을 반드시 함께 지정한다.
+
+```bash
+HARNESS_ALLOW_MAIN_COMMIT=1 \
+HARNESS_BYPASS_REASON="문서 전용 긴급 수정" \
+./scripts/harness_commit.sh "docs(harness): 커밋 규칙을 보완"
+```
+
+우회 사유는 `.git/harness-bypass.log`에 기록된다. 최종 응답이나 실행 계획에도 이유를 남긴다.
+
+## 다중 줄 커밋 메시지
+
+본문이나 푸터가 필요한 커밋은 메시지 파일을 사용한다.
+
+```bash
+./scripts/harness_commit.sh -F commit-message.txt
+```
+
+메시지 파일도 동일하게 Conventional Commits와 한국어 규칙을 검사한다.
+
+## 머지 정책
+
+AI는 기본적으로 `main`에서 직접 작업하지 않는다. 권장 흐름은 다음 중 하나다.
+
+- 별도 브랜치에서 작업 후 검증이 통과하면 병합한다.
+- 별도 Git worktree에서 작업 후 검증이 통과하면 병합한다.
+
+머지 자동화는 원격 저장소 정책, 리뷰 방식, 배포 정책이 정해진 뒤 별도 스크립트로 추가한다. 현재 하네스는 커밋 전 검증과 커밋 메시지 통제를 우선 적용한다.

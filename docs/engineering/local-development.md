@@ -19,3 +19,27 @@
 ```
 
 현재 하네스 검증 스크립트는 Python으로 작성되어 있다. 이는 제품 구현 기술 결정이 아니라 저장소 검증 도구 구현 방식이다.
+
+## Git hook 설치
+
+커밋 자동화 하네스를 로컬 Git hook으로 설치하려면 다음을 실행한다.
+
+```bash
+./scripts/install_git_hooks.sh
+```
+
+설치 후 커밋 전에는 활성 실행 계획과 기본 검증을 확인하고, 커밋 메시지는 Conventional Commits와 한국어 규칙을 검사한다.
+
+설치 상태를 확인하려면 다음을 실행한다.
+
+```bash
+python3 scripts/check_git_hooks.py --installed
+```
+
+## 작업 worktree 생성
+
+`main` 직접 작업을 피하려면 다음 명령으로 별도 worktree를 만든다.
+
+```bash
+./scripts/create_worktree.sh feat/rvc-upload
+```
