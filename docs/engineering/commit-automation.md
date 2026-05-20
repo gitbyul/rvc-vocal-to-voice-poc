@@ -92,6 +92,24 @@ python3 scripts/check_git_hooks.py --installed
 ./scripts/create_worktree.sh feat/rvc-upload ../ttl-rvc-feat-upload
 ```
 
+## 작업 시작과 종료 자동화
+
+작업 시작:
+
+```bash
+./scripts/start_task.sh "작업 이름"
+```
+
+이 명령은 작업 브랜치, 활성 실행 계획, 작업 실행 기록을 생성한다.
+
+작업 종료:
+
+```bash
+./scripts/finish_task.sh
+```
+
+이 명령은 기본 검증을 실행하고, 연결된 `run.md`의 검증 결과를 갱신한 뒤 실행 계획을 `completed/`로 이동한다.
+
 ## 우회 규칙
 
 우회는 기본값이 아니다. 필요한 경우 명시적으로 환경 변수를 지정한다.

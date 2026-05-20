@@ -73,6 +73,18 @@ artifacts/
 ./scripts/create_run_artifact.sh commit-automation
 ```
 
+작업 시작 자동화:
+
+```bash
+./scripts/start_task.sh "작업 이름"
+```
+
+작업 종료 자동화:
+
+```bash
+./scripts/finish_task.sh
+```
+
 아티팩트 검증:
 
 ```bash
