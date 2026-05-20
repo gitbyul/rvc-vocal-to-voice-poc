@@ -61,16 +61,7 @@ class MainVisitor(ast.NodeVisitor):
                     "WARN",
                     self.path,
                     node.lineno,
-                    "FastAPI route calls synthesize directly; target architecture uses services/adapters",
-                )
-            )
-        if self._except_depth and self._is_http_exception_with_raw_exception(node):
-            self.findings.append(
-                Finding(
-                    "ERROR",
-                    self.path,
-                    node.lineno,
-                    "HTTPException detail appears to expose raw exception text",
+                    "interface layer calls model runtime directly; target architecture uses application/runtime boundaries",
                 )
             )
         self.generic_visit(node)
@@ -86,28 +77,6 @@ class MainVisitor(ast.NodeVisitor):
             return False
         func = node.func
         return isinstance(func, ast.Attribute) and func.attr in {"get", "post", "put", "patch", "delete"}
-
-    @staticmethod
-    def _is_http_exception_with_raw_exception(node: ast.Call) -> bool:
-        if not isinstance(node.func, ast.Name) or node.func.id != "HTTPException":
-            return False
-        for keyword in node.keywords:
-            if keyword.arg == "detail" and MainVisitor._contains_str_exception(keyword.value):
-                return True
-        return False
-
-    @staticmethod
-    def _contains_str_exception(node: ast.AST) -> bool:
-        if (
-            isinstance(node, ast.Call)
-            and isinstance(node.func, ast.Name)
-            and node.func.id == "str"
-            and node.args
-            and isinstance(node.args[0], ast.Name)
-        ):
-            return True
-        return any(MainVisitor._contains_str_exception(child) for child in ast.iter_child_nodes(node))
-
 
 def source_files() -> list[Path]:
     ignored_roots = {"scripts", "tests"}

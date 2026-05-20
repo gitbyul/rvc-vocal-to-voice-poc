@@ -6,16 +6,16 @@
 
 - 기획 문서 지도: `../planning/index.md`
 - MVP 로드맵: `../planning/mvp-roadmap_ko.md`
-- Phase 1 요구사항: `../planning/phase-1-requirements_ko.md`
-- Phase 2 요구사항: `../planning/phase-2-requirements_ko.md`
+- 1단계 요구사항: `../planning/phase-1-requirements_ko.md`
 - IA 로드맵: `../planning/ia-roadmap_ko.md`
+- 모델/기술 후보 조사는 `planning/index.md`에 등록된 최신 기획 문서를 따른다.
 
 영문 기획 문서는 같은 파일명에서 `_ko`가 빠진 동반 문서로 관리한다.
 
 ## 엔지니어링
 
 - `engineering/architecture.md`: 현재 아키텍처, 목표 경계, 아키텍처 가드레일
-- `engineering/api-contracts.md`: 현재 API 계약과 1단계 요구사항 대비 차이
+- `engineering/interface-contracts.md`: 현재 인터페이스 계약 상태와 1단계 요구사항 대비 차이
 - `engineering/data-model.md`: 동의, 샘플, 모델, 작업, 생성 오디오, 피드백, 감사 이벤트의 공통 용어
 - `engineering/local-development.md`: 로컬 실행과 검증 명령
 - `engineering/testing-strategy.md`: 테스트 계층과 우선순위
@@ -24,7 +24,7 @@
 
 - `operations/privacy-consent-rights.md`: 개인정보, 동의, 권리, 추적성 규칙
 - `operations/security.md`: 보안 기준과 단기 보완점
-- `operations/reliability.md`: 엔진 시작, 생성, 헬스체크의 신뢰성 기준
+- `operations/reliability.md`: 모델 실행, 생성, 상태 확인의 신뢰성 기준
 - `operations/observability.md`: 로그, 메트릭, 트레이스, 감사 신호
 
 ## 품질
@@ -46,4 +46,4 @@
 ./scripts/verify.sh
 ```
 
-이 명령은 문법 검사, 문서 검증, 아키텍처 가드레일, 실행 계획 검증, 선택적 테스트 실행을 수행한다.
+이 명령은 문서 검증, 아키텍처 가드레일, 실행 계획 검증을 수행한다. 제품 구현 기술이 정해지면 해당 기술에 맞는 테스트를 별도로 연결한다.

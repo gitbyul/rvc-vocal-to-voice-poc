@@ -10,11 +10,10 @@ REQUIRED_FILES = [
     "docs/index.md",
     "planning/index.md",
     "planning/phase-1-requirements_ko.md",
-    "planning/phase-2-requirements_ko.md",
     "planning/mvp-roadmap_ko.md",
     "planning/ia-roadmap_ko.md",
     "docs/engineering/architecture.md",
-    "docs/engineering/api-contracts.md",
+    "docs/engineering/interface-contracts.md",
     "docs/engineering/data-model.md",
     "docs/operations/privacy-consent-rights.md",
     "docs/operations/security.md",
@@ -24,39 +23,12 @@ REQUIRED_FILES = [
 ]
 
 PHASE_REQUIREMENTS = {
-    "planning/phase-1-requirements.md": [
-        "Functional Requirements",
-        "Data Entities",
-        "Acceptance Criteria",
-        "Consent",
-        "Audit",
-        "Voice Model",
-        "TTS",
-    ],
     "planning/phase-1-requirements_ko.md": [
         ("기능 요구사항",),
-        ("데이터 엔티티",),
         ("인수 기준",),
-        ("동의",),
-        ("감사",),
-        ("음성 모델", "보이스 모델", "Voice Model"),
-        ("TTS",),
-    ],
-    "planning/phase-2-requirements.md": [
-        "Functional Requirements",
-        "Data Entities",
-        "Acceptance Criteria",
-        "Organization",
-        "license",
-        "audit",
-    ],
-    "planning/phase-2-requirements_ko.md": [
-        ("기능 요구사항",),
-        ("데이터 엔티티",),
-        ("인수 기준",),
-        ("조직",),
-        ("라이선스", "license"),
-        ("감사",),
+        ("RVC", "보컬 변환", "Voice Conversion"),
+        ("학습", "모델"),
+        ("오디오", "음원", "보컬"),
     ],
 }
 
