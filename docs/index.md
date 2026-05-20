@@ -9,6 +9,10 @@
 - 1단계 요구사항: `../planning/phase-1-requirements_ko.md`
 - IA 로드맵: `../planning/ia-roadmap_ko.md`
 - 모델/기술 후보 조사는 `planning/index.md`에 등록된 최신 기획 문서를 따른다.
+- 개발 실행 문서 지도: `../planning/development/index.md`
+- Vocal To Voice 시스템 설명: `../planning/development/vocal-to-voice-system-guide_ko.md`
+- 백엔드 개발 작업 원문: `../planning/development/vocal-to-voice-backend-development-plan_ko.md`
+- 단계별 작업 문서: `../planning/development/steps/`
 
 영문 기획 문서는 같은 파일명에서 `_ko`가 빠진 동반 문서로 관리한다.
 
@@ -17,6 +21,7 @@
 - `engineering/architecture.md`: 현재 아키텍처, 목표 경계, 아키텍처 가드레일
 - `engineering/interface-contracts.md`: 현재 인터페이스 계약 상태와 1단계 요구사항 대비 차이
 - `engineering/commit-automation.md`: 커밋 메시지, Git hook, 작업 브랜치 정책
+- `engineering/test-and-merge-automation.md`: 독립 테스트 담당과 자동 병합 정책
 - `engineering/artifact-tracking.md`: 작업 로그, 이미지, 오디오, 실행 기록 추적 정책
 - `engineering/data-model.md`: 동의, 샘플, 모델, 작업, 생성 오디오, 피드백, 감사 이벤트의 공통 용어
 - `engineering/local-development.md`: 로컬 실행과 검증 명령

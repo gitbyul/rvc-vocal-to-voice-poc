@@ -16,6 +16,7 @@ REQUIRED_FILES = [
     "docs/engineering/artifact-tracking.md",
     "docs/engineering/commit-automation.md",
     "docs/engineering/interface-contracts.md",
+    "docs/engineering/test-and-merge-automation.md",
     "docs/engineering/data-model.md",
     "docs/decisions/README.md",
     "docs/operations/privacy-consent-rights.md",
