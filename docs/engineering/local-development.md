@@ -71,3 +71,17 @@ hook을 설치하지 않으면 직접 `git commit`을 실행할 때 커밋 전 �
 ```
 
 계획 없이 처리해야 하는 예외는 기본 흐름이 아니다. 필요한 경우 `HARNESS_ALLOW_NO_PLAN=1`과 `HARNESS_BYPASS_REASON`을 함께 사용한다.
+
+## worktree와 staging
+
+Git worktree는 각 worktree마다 별도 index를 가진다. 작업 worktree에서 staged 상태인 파일은 main worktree의 `git status`에 보이지 않는다.
+
+따라서 작업 worktree 흐름에서는 다음 순서를 지킨다.
+
+1. 작업 worktree에서 변경한다.
+2. 작업 worktree에서 `git add`를 실행한다.
+3. 작업 worktree에서 `./scripts/harness_commit.sh ...`로 커밋한다.
+4. 작업 worktree가 clean 상태인지 확인한다.
+5. main worktree 또는 작업 worktree에서 `./scripts/harness_merge.sh <작업-브랜치>`를 실행한다.
+
+작업 worktree에 staged/unstaged/untracked 변경이 남아 있으면 병합은 차단된다.

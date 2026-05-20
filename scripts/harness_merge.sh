@@ -19,14 +19,36 @@ case "$source_branch" in
 esac
 
 if ! git diff --quiet || ! git diff --cached --quiet || [ -n "$(git ls-files --others --exclude-standard)" ]; then
-  echo "병합 전 worktree가 깨끗해야 합니다."
+  echo "현재 worktree가 깨끗해야 합니다."
   exit 1
 fi
 
-git switch "$source_branch"
-./scripts/verify.sh
-python3 scripts/check_pr_plan.py --base "$main_branch" --branch "$source_branch"
-python3 scripts/check_test_handoff.py --base "$main_branch" --branch "$source_branch"
+source_worktree="$(python3 - <<PY
+import subprocess
+from pathlib import Path
+root = Path.cwd()
+target = "$source_branch"
+output = subprocess.check_output(["git", "worktree", "list", "--porcelain"], text=True)
+path = None
+found = None
+for line in output.splitlines():
+    if line.startswith("worktree "):
+        path = line.removeprefix("worktree ")
+    elif line == f"branch refs/heads/{target}" and path:
+        found = path
+        break
+print(found or str(root))
+PY
+)"
+
+python3 scripts/check_worktree_clean.py "$source_branch"
+
+(
+  cd "$source_worktree"
+  ./scripts/verify.sh
+  python3 scripts/check_pr_plan.py --base "$main_branch" --branch "$source_branch"
+  python3 scripts/check_test_handoff.py --base "$main_branch" --branch "$source_branch"
+)
 
 git switch "$main_branch"
 git merge --ff-only "$source_branch"

@@ -167,7 +167,8 @@ AI는 기본적으로 `main`에서 직접 작업하지 않는다. 권장 흐름�
 
 병합 스크립트는 다음을 확인한다.
 
-- 병합 전 worktree가 깨끗한지
+- 현재 worktree와 작업 브랜치가 checkout된 worktree가 모두 깨끗한지
+- 작업 브랜치 worktree에 staged/unstaged/untracked 변경이 남아 있지 않은지
 - 작업 브랜치에서 `./scripts/verify.sh`가 통과하는지
 - PR 또는 병합 범위에 completed 실행 계획이 있는지
 - active 실행 계획이 남아 있지 않은지
@@ -176,6 +177,8 @@ AI는 기본적으로 `main`에서 직접 작업하지 않는다. 권장 흐름�
 - `main` 병합 후 `./scripts/verify.sh`가 다시 통과하는지
 
 현재 병합 방식은 `--ff-only`다. fast-forward가 불가능하면 수동으로 rebase 또는 PR 흐름을 선택한다.
+
+Git worktree는 worktree별로 index가 분리된다. 따라서 작업 worktree에서 `git add`만 하고 커밋하지 않은 변경은 main worktree에서 보이지 않는다. 병합 전에는 작업 worktree에서 모든 변경을 커밋해야 하며, `harness_merge.sh`는 대상 브랜치 worktree의 staged/unstaged/untracked 변경을 검사한다.
 
 ## PR 하네스
 
