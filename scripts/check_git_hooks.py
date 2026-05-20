@@ -30,7 +30,20 @@ def check_templates(errors: list[str]) -> None:
             errors.append(f"hook 템플릿에 실행 권한이 없습니다: githooks/{hook}")
 
 
+def core_hooks_path() -> str:
+    try:
+        return subprocess.check_output(
+            ["git", "config", "--get", "core.hooksPath"], cwd=ROOT, text=True
+        ).strip()
+    except subprocess.CalledProcessError:
+        return ""
+
+
 def check_installed(errors: list[str]) -> None:
+    configured = core_hooks_path()
+    if configured == "githooks":
+        return
+
     hooks_dir = git_dir() / "hooks"
     for hook in HOOKS:
         template = ROOT / "githooks" / hook

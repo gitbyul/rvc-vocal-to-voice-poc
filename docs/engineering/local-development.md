@@ -12,6 +12,12 @@
 
 ## 하네스 검증
 
+새 clone 환경에서는 먼저 bootstrap을 실행한다.
+
+```bash
+./scripts/bootstrap.sh
+```
+
 다음을 실행한다.
 
 ```bash
@@ -22,7 +28,7 @@
 
 ## Git hook 설치
 
-커밋 자동화 하네스를 로컬 Git hook으로 설치하려면 다음을 실행한다.
+커밋 자동화 하네스를 로컬 Git hook으로 설치하려면 다음을 실행한다. 일반적으로는 `bootstrap.sh`가 이 작업을 대신한다.
 
 ```bash
 ./scripts/install_git_hooks.sh

@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "harness: bootstrap",
+      "type": "shell",
+      "command": "./scripts/bootstrap.sh",
+      "problemMatcher": []
+    },
+    {
+      "label": "harness: verify",
+      "type": "shell",
+      "command": "./scripts/verify.sh",
+      "problemMatcher": []
+    }
+  ]
+}
