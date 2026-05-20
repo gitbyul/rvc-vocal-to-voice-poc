@@ -11,6 +11,7 @@ REQUIRED_SECTIONS = [
     ("단계", "Phase"),
     ("관련 문서", "Related Docs"),
     ("영향 파일", "변경 범위", "Affected Files"),
+    ("아티팩트", "Artifacts"),
     ("인수 기준", "Acceptance Criteria"),
     ("구현 계획", "Implementation Plan"),
     ("검증", "Validation"),

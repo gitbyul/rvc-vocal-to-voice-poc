@@ -13,6 +13,7 @@ REQUIRED_FILES = [
     "planning/mvp-roadmap_ko.md",
     "planning/ia-roadmap_ko.md",
     "docs/engineering/architecture.md",
+    "docs/engineering/artifact-tracking.md",
     "docs/engineering/commit-automation.md",
     "docs/engineering/interface-contracts.md",
     "docs/engineering/data-model.md",
