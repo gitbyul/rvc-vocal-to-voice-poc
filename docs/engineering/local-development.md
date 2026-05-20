@@ -36,6 +36,8 @@
 python3 scripts/check_git_hooks.py --installed
 ```
 
+hook을 설치하지 않으면 직접 `git commit`을 실행할 때 커밋 전 정책 강제가 약해진다. 이 경우에도 `./scripts/harness_commit.sh`를 사용하면 동일한 검증 흐름을 실행할 수 있다.
+
 ## 작업 worktree 생성
 
 `main` 직접 작업을 피하려면 다음 명령으로 별도 worktree를 만든다.
@@ -43,3 +45,23 @@ python3 scripts/check_git_hooks.py --installed
 ```bash
 ./scripts/create_worktree.sh feat/rvc-upload
 ```
+
+## 커밋 절차
+
+기본 흐름:
+
+1. 작업 브랜치 또는 worktree를 만든다.
+2. `docs/exec-plans/active/`에 실행 계획을 작성하고 `영향 파일` 범위를 적는다.
+3. 구현 또는 문서 변경을 수행한다.
+4. 커밋할 변경만 스테이징한다.
+5. unstaged 또는 untracked 변경은 별도 보관하거나 모두 스테이징한다.
+6. `./scripts/verify.sh`를 실행한다.
+7. `./scripts/harness_commit.sh "docs(scope): 한국어 설명"`으로 커밋한다.
+
+본문이나 푸터가 필요한 경우:
+
+```bash
+./scripts/harness_commit.sh -F commit-message.txt
+```
+
+계획 없이 처리해야 하는 예외는 기본 흐름이 아니다. 필요한 경우 `HARNESS_ALLOW_NO_PLAN=1`과 `HARNESS_BYPASS_REASON`을 함께 사용한다.

@@ -13,6 +13,14 @@
 - `python3 scripts/validate_docs.py`
 - `python3 scripts/guard_architecture.py`
 - `python3 scripts/check_exec_plans.py`
+- `python3 scripts/check_git_hooks.py`
+- `python3 -m py_compile scripts/check_commit_message.py scripts/check_commit_ready.py scripts/check_git_hooks.py`
+
+커밋 시 추가로 실행되는 검사:
+
+- `python3 scripts/check_commit_message.py <message-file>`
+- `python3 scripts/check_commit_ready.py`
+- `python3 scripts/check_git_hooks.py --installed`
 
 ## 필요한 테스트 커버리지 방향
 
