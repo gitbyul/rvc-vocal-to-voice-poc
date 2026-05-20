@@ -36,6 +36,7 @@
 
 ## 실행 계획과 문서 관리
 
+- `decisions/README.md`: 장기 아키텍처 결정 기록 작성 규칙
 - `exec-plans/README.md`: 실행 계획 작성 형식
 - `exec-plans/active/`: 현재 진행 중인 실행 계획
 - `exec-plans/completed/`: 완료된 실행 계획과 최종 검증 기록
