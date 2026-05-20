@@ -17,6 +17,7 @@ REQUIRED_FILES = [
     "docs/engineering/commit-automation.md",
     "docs/engineering/interface-contracts.md",
     "docs/engineering/data-model.md",
+    "docs/decisions/README.md",
     "docs/operations/privacy-consent-rights.md",
     "docs/operations/security.md",
     "docs/quality/product-quality.md",
