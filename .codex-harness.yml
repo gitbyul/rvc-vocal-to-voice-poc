@@ -1,0 +1,21 @@
+harness:
+  source: /Users/abyul/Desktop/project/codex-project-harness
+  version: local
+
+modules:
+  scripts: true
+  githooks: true
+  github_workflows: true
+  generic_pm_skills: true
+  docs_templates: false
+
+project:
+  name: rvc-vocal-to-voice-poc
+  code_root: backend
+  verify_command: ./scripts/verify.sh
+
+local_overrides:
+  skills:
+    - rvc-product-scope
+    - rvc-rights-policy-gates
+    - rvc-quality-qc
