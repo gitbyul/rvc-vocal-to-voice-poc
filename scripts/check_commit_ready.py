@@ -121,6 +121,22 @@ def staged_files_outside_plan(files: list[str], plans: list[Path]) -> list[str]:
     return outside
 
 
+def files_outside_plan(files: list[str], plans: list[Path]) -> list[str]:
+    if not plans:
+        return []
+    patterns: list[str] = []
+    for plan in plans:
+        patterns.extend(plan_file_patterns(plan))
+    if not patterns:
+        return []
+    return [
+        file
+        for file in files
+        if not file.startswith("docs/exec-plans/")
+        and not any(fnmatch(file, pattern) for pattern in patterns)
+    ]
+
+
 def main() -> int:
     errors: list[str] = []
 
@@ -131,6 +147,7 @@ def main() -> int:
 
     dirty_files = unstaged_tracked_files()
     extra_files = untracked_files()
+    scope_plans = staged_plan_paths(files) or plans
     if (dirty_files or extra_files) and os.environ.get("HARNESS_ALLOW_DIRTY_WORKTREE") != "1":
         errors.append(
             "staged 변경과 검증 대상을 일치시키기 위해 unstaged/untracked 변경을 차단합니다. "
@@ -140,6 +157,14 @@ def main() -> int:
             errors.append(f"unstaged: {file}")
         for file in extra_files[:10]:
             errors.append(f"untracked: {file}")
+        mixed_work_files = files_outside_plan(dirty_files + extra_files, scope_plans)
+        if mixed_work_files:
+            errors.append(
+                "실행 계획 범위 밖 unstaged/untracked 파일이 있습니다. "
+                "다른 에이전트 작업이 같은 worktree에 섞였을 수 있으므로 별도 worktree로 옮기거나 stash로 보관하세요."
+            )
+            for file in mixed_work_files[:10]:
+                errors.append(f"outside plan dirty: {file}")
 
     branch = current_branch()
     if branch in MAIN_BRANCHES and os.environ.get("HARNESS_ALLOW_MAIN_COMMIT") != "1":
@@ -157,7 +182,6 @@ def main() -> int:
             "HARNESS_ALLOW_NO_PLAN=1로 명시적으로 우회하세요."
         )
 
-    scope_plans = staged_plan_paths(files) or plans
     if scope_plans:
         missing_patterns = [
             str(plan.relative_to(ROOT)) for plan in scope_plans if not plan_file_patterns(plan)

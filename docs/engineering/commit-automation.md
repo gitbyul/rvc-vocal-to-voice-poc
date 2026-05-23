@@ -148,6 +148,27 @@ Codex 작업은 worktree 생성과 실행 계획 생성을 한 번에 묶은 명
 
 이 명령은 현재 `main` 또는 `master` worktree가 깨끗할 때만 새 worktree를 만든다. 이미 진행 중인 변경이 있으면 먼저 커밋하거나 별도 worktree에서 작업을 시작한다.
 
+## 에이전트별 worktree 격리
+
+여러 에이전트가 동시에 작업할 때는 에이전트마다 물리적으로 다른 Git worktree를 사용한다. 같은 worktree에서 서로 다른 에이전트가 파일을 만들면 untracked 파일, active 실행 계획, run artifact, staged 변경이 섞이고 커밋 하네스가 이를 현재 작업의 변경으로 판단해 차단한다.
+
+운영 원칙:
+
+- `main` worktree는 병합과 최종 검증 전용으로 유지한다.
+- 새 에이전트 작업은 `./scripts/start_codex_worktree.sh`로 시작한다.
+- 한 worktree에는 한 작업의 active 실행 계획만 둔다.
+- 작업 중 다른 작업 파일이 생성되면 해당 작업 전용 worktree로 옮기거나 stash로 임시 보관한다.
+- stash는 복구용 보존 수단이며 정상적인 작업 격리 방식으로 사용하지 않는다.
+
+예시:
+
+```bash
+./scripts/start_codex_worktree.sh "PM 기획 스킬 도입" docs/pm-planner-skills
+./scripts/start_codex_worktree.sh "보컬 업로드 API 추가" feat/voice-sample-upload
+```
+
+각 명령이 출력한 경로로 이동해 작업한다. 에이전트가 같은 경로에서 동시에 파일을 만들지 않게 한다.
+
 ## 작업 시작과 종료 자동화
 
 작업 시작:
@@ -252,6 +273,8 @@ AI는 기본적으로 `main`에서 직접 작업하지 않는다. 권장 흐름�
 현재 병합 방식은 `--ff-only`다. fast-forward가 불가능하면 수동으로 rebase 또는 PR 흐름을 선택한다.
 
 `harness_merge.sh`는 `main` worktree 또는 작업 worktree 어느 쪽에서 실행해도 된다. 스크립트는 `git worktree list`를 기준으로 `main`과 작업 브랜치의 worktree를 찾아 각각 검증한다.
+
+작업 브랜치가 별도 worktree에 checkout되어 있지 않으면 `harness_merge.sh`는 `/private/tmp` 아래 임시 source worktree를 생성해 검증한 뒤 정리한다. 이 fallback은 이미 커밋된 작업 브랜치 검증을 돕기 위한 것이며, 새 작업을 같은 worktree에서 시작해도 된다는 의미가 아니다.
 
 Git worktree는 worktree별로 index가 분리된다. 따라서 작업 worktree에서 `git add`만 하고 커밋하지 않은 변경은 main worktree에서 보이지 않는다. 병합 전에는 작업 worktree에서 모든 변경을 커밋해야 하며, `harness_merge.sh`는 대상 브랜치 worktree의 staged/unstaged/untracked 변경을 검사한다.
 

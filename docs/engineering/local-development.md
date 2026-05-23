@@ -66,6 +66,8 @@ Codex가 새 작업을 시작할 때는 worktree와 실행 계획을 함께 만�
 
 명령이 성공하면 출력된 경로로 이동해 작업한다.
 
+여러 에이전트가 동시에 작업할 때는 각 에이전트가 서로 다른 worktree 경로에서 작업해야 한다. `main` worktree는 병합과 최종 검증 전용으로 두고, 구현이나 문서 작성은 작업 worktree에서만 수행한다. 같은 물리 worktree에서 다른 작업의 파일이 생성되면 실행 계획 범위 밖 untracked 변경으로 커밋이 차단된다.
+
 ## 커밋 절차
 
 기본 흐름:
@@ -109,3 +111,5 @@ Git worktree는 각 worktree마다 별도 index를 가진다. 작업 worktree에
 5. main worktree 또는 작업 worktree에서 `./scripts/harness_merge.sh <작업-브랜치>`를 실행한다.
 
 작업 worktree에 staged/unstaged/untracked 변경이 남아 있으면 병합은 차단된다.
+
+작업 브랜치가 별도 worktree에 checkout되어 있지 않은 경우 `harness_merge.sh`는 임시 source worktree를 만들어 검증할 수 있다. 다만 이 기능은 병합 fallback이며, 정상적인 시작 방식은 여전히 `start_codex_worktree.sh`로 작업별 worktree를 만드는 것이다.
