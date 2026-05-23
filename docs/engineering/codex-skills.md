@@ -10,13 +10,15 @@
 
 ## 위치
 
-- 저장소 기준 원본: `.codex/skills/`
+- 범용 PM 스킬 중앙 원본: `/Users/abyul/Desktop/project/codex-project-harness/skills/generic-pm/`
+- RVC 프로젝트 특화 스킬 원본: `.codex/skills/`
 - 로컬 Codex 전역 설치 위치: `${CODEX_HOME:-$HOME/.codex}/skills`
 
-프로젝트 루트에서 Codex가 `.codex/skills/`를 자동 인식하지 못하는 환경이라면 다음처럼 전역 스킬 디렉터리에 동기화한다.
+프로젝트 루트에서 Codex가 스킬을 자동 인식하지 못하는 환경이라면 범용 PM 스킬과 RVC 특화 스킬을 전역 스킬 디렉터리에 동기화한다.
 
 ```bash
 mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
+cp -R /Users/abyul/Desktop/project/codex-project-harness/skills/generic-pm/* "${CODEX_HOME:-$HOME/.codex}/skills/"
 cp -R .codex/skills/* "${CODEX_HOME:-$HOME/.codex}/skills/"
 ```
 
@@ -89,12 +91,12 @@ cp -R .codex/skills/* "${CODEX_HOME:-$HOME/.codex}/skills/"
 python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" .codex/skills/rvc-product-scope
 python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" .codex/skills/rvc-rights-policy-gates
 python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" .codex/skills/rvc-quality-qc
-python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" .codex/skills/prd-development
-python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" .codex/skills/deliver-user-stories
-python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" .codex/skills/product-discovery-synthesis
-python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" .codex/skills/roadmap-prioritization
-python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" .codex/skills/release-readiness-review
-python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" .codex/skills/stakeholder-status-update
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" /Users/abyul/Desktop/project/codex-project-harness/skills/generic-pm/prd-development
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" /Users/abyul/Desktop/project/codex-project-harness/skills/generic-pm/deliver-user-stories
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" /Users/abyul/Desktop/project/codex-project-harness/skills/generic-pm/product-discovery-synthesis
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" /Users/abyul/Desktop/project/codex-project-harness/skills/generic-pm/roadmap-prioritization
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" /Users/abyul/Desktop/project/codex-project-harness/skills/generic-pm/release-readiness-review
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" /Users/abyul/Desktop/project/codex-project-harness/skills/generic-pm/stakeholder-status-update
 ```
 
 저장소 전체 검증을 실행한다.

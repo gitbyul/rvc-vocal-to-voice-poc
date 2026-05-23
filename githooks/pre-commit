@@ -2,6 +2,6 @@
 set -euo pipefail
 
 repo_root="$(git rev-parse --show-toplevel)"
-cd "$repo_root"
+harness_root="/Users/abyul/Desktop/project/codex-project-harness"
 
-python3 scripts/check_commit_ready.py
+HARNESS_PROJECT_ROOT="$repo_root" "$harness_root/harness/githooks/pre-commit"
