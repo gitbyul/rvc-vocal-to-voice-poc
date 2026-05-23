@@ -1,24 +1,32 @@
-# 기획 문서 지도
+# RVC 기반 보컬 변환 기획 문서 지도
 
-이 디렉터리는 Supertonic V3의 제품 기획 원문을 관리한다. 구현, 운영, 품질, 검증 하네스 문서는 `../docs/`를 기준으로 확인한다.
+이 디렉터리는 RVC 기반 Vocal To Voice 시스템의 최신 기획 문서를 관리한다.
+
+## 최신 기준
+
+고객이 원하는 핵심 니즈는 다음이다.
+
+> 사람의 목소리를 학습하고, 기존 노래 또는 가이드 보컬을 해당 목소리로 부른 것처럼 변환하는 시스템
+
+제품의 핵심 기술 방향은 **Retrieval-based Voice Conversion, RVC 기반 Singing Voice Conversion**이다.
 
 ## 기준 문서
 
-- `mvp-roadmap_ko.md`: 한국어 기준 MVP 로드맵
-- `phase-1-pre-requirements_ko.md`: Phase 1 사전 요구사항과 전제
-- `phase-1-requirements_ko.md`: Phase 1 음성 학습 TTS POC 기준 요구사항
-- `phase-2-pre-requirements_ko.md`: Phase 2 사전 요구사항과 전제
-- `phase-2-requirements_ko.md`: Phase 2 B2B Creator Studio 기준 요구사항
-- `ia-roadmap_ko.md`: Phase별 IA 로드맵
-
-## 영문 문서
-
-같은 파일명에서 `_ko`가 빠진 문서는 외부 공유 또는 병행 검토를 위한 영문 동반 문서다.
+- `mvp-roadmap_ko.md`: RVC 기반 제품 로드맵
+- `phase-1-pre-requirements_ko.md`: Phase 1 사전 요구사항과 고객 니즈 재정의
+- `phase-1-requirements_ko.md`: Phase 1 RVC 보컬 변환 POC 요구사항
+- `ia-roadmap_ko.md`: RVC 기반 페이즈별 IA
+- `rvc-model-research_ko.md`: RVC/SVC 오픈소스 모델 및 기술 후보 조사
+- `development/index.md`: 개발 실행 문서 지도와 단계별 작업 문서 목록
+- `development/vocal-to-voice-system-guide_ko.md`: 사용자 열람용 Vocal To Voice 시스템 상세 설명 문서
+- `development/vocal-to-voice-backend-development-plan_ko.md`: RVC Vocal To Voice 백엔드 개발 작업 원문
+- `development/steps/`: G0~G12를 작업 가능한 단위로 분리한 실행 문서
 
 ## 읽는 순서
 
-1. `mvp-roadmap_ko.md`로 전체 제품 방향을 확인한다.
-2. 현재 작업 단계의 사전 요구사항을 확인한다.
-3. 현재 작업 단계의 요구사항을 기준으로 범위와 제외 범위를 정한다.
-4. 화면, 메뉴, 흐름이 필요한 작업은 `ia-roadmap_ko.md`를 확인한다.
-5. 구현 방식, 검증, 기술 부채는 `../docs/index.md`에서 하네스 문서를 확인한다.
+1. `phase-1-pre-requirements_ko.md`로 고객 니즈와 기존 오해를 먼저 확인한다.
+2. `mvp-roadmap_ko.md`로 RVC 기반 제품 로드맵을 확인한다.
+3. `phase-1-requirements_ko.md`로 Phase 1 POC의 기능 범위와 제외 범위를 확인한다.
+4. `ia-roadmap_ko.md`로 화면 구조와 사용자 흐름을 확인한다.
+5. `rvc-model-research_ko.md`로 모델 후보와 기술 전제를 확인한다.
+6. `development/index.md`에서 개발 단계 문서를 선택해 작업을 시작한다.
