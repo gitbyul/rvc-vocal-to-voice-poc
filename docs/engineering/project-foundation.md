@@ -2,7 +2,7 @@
 
 ## 상태
 
-제안 기준. 실제 제품 구현 파일은 아직 생성하지 않는다.
+초기 구현 기준. 실제 제품 구현 파일의 기본 골격은 `src/rvc_vocal_to_voice/`, `alembic/`, `tests/`, `pyproject.toml`에 생성되어 있다.
 
 이 문서는 FastAPI 기반 RVC Vocal To Voice POC를 구현할 때 사용할 프로젝트 기본 구조를 정의한다. 기준은 `docs/engineering/architecture.md`의 계층 경계와 `planning/phase-1-requirements_ko.md`의 Phase 1 워크플로다.
 
@@ -15,7 +15,7 @@
 
 ## 전체 구조
 
-권장 초기 파일 구조는 다음이다.
+초기 구현 파일 구조는 다음이다.
 
 ```text
 src/
@@ -112,6 +112,18 @@ tests/
     api/
     storage/
 ```
+
+루트에는 패키지와 개발 의존성을 선언하는 `pyproject.toml`, Alembic 설정 파일인 `alembic.ini`를 둔다. 기본 로컬 DB와 storage 산출물은 `var/` 아래에 생성하되, `.gitignore`로 런타임 산출물을 제외하고 `var/.gitkeep`만 추적한다.
+
+현재 구현 범위:
+
+- FastAPI 앱 factory, lifespan, v1 router, health endpoint
+- pydantic-settings 기반 설정 객체
+- SQLAlchemy sync engine/session factory와 dependency
+- 핵심 추적성 ORM model 골격
+- Alembic migration 환경
+- domain policy guard의 최소 테스트와 health API 테스트
+- 실제 RVC, 보컬 분리, 오디오 분석 adapter는 fake runtime으로만 제공
 
 ## FastAPI 앱 구조
 
