@@ -97,7 +97,7 @@ python3 scripts/check_git_hooks.py --installed
 두 번째 인자로 원하는 경로를 지정할 수 있다.
 
 ```bash
-./scripts/create_worktree.sh feat/rvc-upload ../ttl-rvc-feat-upload
+./scripts/create_worktree.sh feat/rvc-upload ../rvc-feat-upload
 ```
 
 ## 작업 시작과 종료 자동화

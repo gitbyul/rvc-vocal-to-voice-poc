@@ -24,7 +24,7 @@
 - `engineering/test-and-merge-automation.md`: 독립 테스트 담당과 자동 병합 정책
 - `engineering/pr-automation.md`: PR 생성, 리뷰어 지정, 스쿼시 머지 정책
 - `engineering/artifact-tracking.md`: 작업 로그, 이미지, 오디오, 실행 기록 추적 정책
-- `engineering/data-model.md`: 동의, 샘플, 모델, 작업, 생성 오디오, 피드백, 감사 이벤트의 공통 용어
+- `engineering/data-model.md`: 동의, 샘플, 모델, 작업, 변환 오디오, 피드백, 감사 이벤트의 공통 용어
 - `engineering/local-development.md`: 로컬 실행과 검증 명령
 - `engineering/testing-strategy.md`: 테스트 계층과 우선순위
 
@@ -38,7 +38,7 @@
 ## 품질
 
 - `quality/product-quality.md`: 1단계 제품 품질 기준
-- `quality/tts-quality-evaluation.md`: 음성 품질 평가 기준
+- `quality/voice-conversion-quality-evaluation.md`: 보컬 변환 품질 평가 기준
 
 ## 실행 계획과 문서 관리
 

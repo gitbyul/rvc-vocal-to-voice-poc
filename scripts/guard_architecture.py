@@ -28,13 +28,13 @@ class MainVisitor(ast.NodeVisitor):
         self._except_depth = 0
 
     def visit_Global(self, node: ast.Global) -> None:
-        if "tts_engine" in node.names:
+        if "model_engine" in node.names:
             self.findings.append(
                 Finding(
                     "WARN",
                     self.path,
                     node.lineno,
-                    "global tts_engine is POC debt; move engine access behind an adapter",
+                    "global model engine is POC debt; move engine access behind an adapter",
                 )
             )
         self.generic_visit(node)
