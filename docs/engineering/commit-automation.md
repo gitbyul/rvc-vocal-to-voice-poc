@@ -112,7 +112,11 @@ Git hook은 다음 파일을 사용한다.
 ./scripts/bootstrap.sh
 ```
 
-bootstrap은 `core.hooksPath=githooks`를 설정하고 기본 검증을 실행한다.
+bootstrap은 `core.hooksPath=githooks`를 설정하고 기본 검증을 실행한다. 중앙 하네스 0.5.0부터 bootstrap/update/install 흐름은 초기 Git 저장소의 로컬 주 브랜치가 `main`이 되도록 보장한다. 이 동작만 별도로 확인하거나 적용해야 하면 다음 wrapper를 사용한다.
+
+```bash
+./scripts/ensure_main_branch.sh
+```
 
 hook 설치 상태 확인:
 
@@ -226,6 +230,13 @@ Codex worktree 작업을 끝낼 때는 다음 명령으로 검증, 실행 계획
 ```bash
 ./scripts/finish_codex_pr_task.sh "docs(scope): 한국어 커밋 설명"
 ./scripts/harness_publish.sh "docs(scope): 한국어 커밋 설명" --pr --dry-run
+```
+
+PR 생성에는 GitHub CLI(`gh`)가 필요하다. 설치 가능 여부를 확인하거나 설치 helper를 실행하려면 다음 wrapper를 사용한다.
+
+```bash
+./scripts/install_github_cli.sh --dry-run
+./scripts/install_github_cli.sh
 ```
 
 이미 커밋 준비가 끝났고 원격 반영만 확인하려면 다음 wrapper를 사용한다.

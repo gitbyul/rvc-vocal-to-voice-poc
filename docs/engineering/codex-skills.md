@@ -22,6 +22,13 @@
 ./scripts/harness_status.sh --check
 ```
 
+중앙 하네스 0.5.0부터 프로젝트 wrapper에는 초기 저장소의 `main` 브랜치 보장 helper와 GitHub CLI 설치 helper가 포함된다.
+
+```bash
+./scripts/ensure_main_branch.sh
+./scripts/install_github_cli.sh --dry-run
+```
+
 프로젝트 루트에서 Codex가 스킬을 자동 인식하지 못하는 환경이라면 `.codex/skills/`의 wrapper와 프로젝트 특화 스킬을 전역 스킬 디렉터리에 동기화한다. 범용 PM 스킬의 실제 지침은 wrapper에 기록된 중앙 원본을 열어 따른다.
 
 ## 제공 스킬
