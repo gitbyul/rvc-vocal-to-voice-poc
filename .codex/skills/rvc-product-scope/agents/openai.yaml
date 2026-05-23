@@ -1,0 +1,4 @@
+interface:
+  display_name: "RVC Product Scope"
+  short_description: "Review RVC product scope and Phase boundaries."
+  default_prompt: "Use $rvc-product-scope to review or improve RVC product scope, requirements, and roadmap documents."

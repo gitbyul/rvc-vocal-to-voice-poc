@@ -1,0 +1,4 @@
+interface:
+  display_name: "RVC Quality QC"
+  short_description: "Define voice conversion quality and QC criteria."
+  default_prompt: "Use $rvc-quality-qc to review or improve RVC audio quality metrics, feedback, and acceptance criteria."

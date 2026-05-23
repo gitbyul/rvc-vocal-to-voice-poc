@@ -29,6 +29,7 @@
 - `engineering/data-model.md`: 동의, 샘플, 모델, 작업, 변환 오디오, 피드백, 감사 이벤트의 공통 용어
 - `engineering/local-development.md`: 로컬 실행과 검증 명령
 - `engineering/testing-strategy.md`: 테스트 계층과 우선순위
+- `engineering/codex-skills.md`: PM/기획자용 Codex 스킬 사용 가이드
 
 ## 운영
 
