@@ -97,8 +97,8 @@ chore/update-harness-scripts
 
 Git hook은 다음 파일을 사용한다.
 
-- `githooks/pre-commit`: 커밋 전 브랜치 정책, 활성 계획, 기본 검증을 확인한다.
-- `githooks/commit-msg`: 커밋 메시지가 Conventional Commits와 한국어 규칙을 지키는지 확인한다.
+- `githooks/pre-commit`: 중앙 하네스의 pre-commit 검사로 위임해 브랜치 정책, 활성 계획, 기본 검증을 확인한다.
+- `githooks/commit-msg`: 중앙 하네스의 commit-msg 검사로 위임해 커밋 메시지가 Conventional Commits와 한국어 규칙을 지키는지 확인한다.
 
 설치:
 
@@ -117,8 +117,11 @@ bootstrap은 `core.hooksPath=githooks`를 설정하고 기본 검증을 실행�
 hook 설치 상태 확인:
 
 ```bash
-python3 scripts/check_git_hooks.py --installed
+./scripts/harness_status.sh --check
+./scripts/verify.sh
 ```
+
+`./scripts/harness_status.sh --check`는 `.codex-harness.yml`의 중앙 하네스 source/version과 관리 wrapper 존재 여부를 확인한다. `./scripts/verify.sh`는 중앙 하네스 검증과 프로젝트별 `./scripts/project_verify.sh`를 함께 실행한다.
 
 ## Git worktree 생성
 
@@ -171,6 +174,12 @@ Codex 작업은 worktree 생성과 실행 계획 생성을 한 번에 묶은 명
 
 ## 작업 시작과 종료 자동화
 
+하네스 공통 로직의 원본은 `/Users/abyul/Desktop/project/codex-project-harness`에 있고, 이 저장소의 `scripts/*.sh`와 `githooks/*`는 중앙 원본을 호출하는 wrapper다. 공통 하네스 동작을 갱신할 때는 중앙 저장소를 수정하고, 이 프로젝트에서는 다음 명령으로 wrapper/config를 갱신한다.
+
+```bash
+/Users/abyul/Desktop/project/codex-project-harness/installer/update.sh .
+```
+
 작업 시작:
 
 ```bash
@@ -211,6 +220,20 @@ Codex worktree 작업을 끝낼 때는 다음 명령으로 검증, 실행 계획
 자동 완료 명령은 작업 브랜치 또는 작업 worktree에서만 실행한다. `main` worktree가 깨끗하지 않거나 병합 전후 검증이 실패하면 병합을 중단한다.
 
 활성 실행 계획이 여러 개 있으면 두 번째 인자로 계획 경로를 반드시 지정해야 한다.
+
+원격 PR 기반 흐름을 사용할 때는 커밋, push, PR 생성을 중앙 하네스 wrapper로 연결한다.
+
+```bash
+./scripts/finish_codex_pr_task.sh "docs(scope): 한국어 커밋 설명"
+./scripts/harness_publish.sh "docs(scope): 한국어 커밋 설명" --pr --dry-run
+```
+
+이미 커밋 준비가 끝났고 원격 반영만 확인하려면 다음 wrapper를 사용한다.
+
+```bash
+./scripts/harness_push.sh --dry-run
+./scripts/open_pr.sh --base main --dry-run
+```
 
 ## 우회 규칙
 

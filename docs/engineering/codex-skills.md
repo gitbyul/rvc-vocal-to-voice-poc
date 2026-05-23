@@ -11,16 +11,18 @@
 ## 위치
 
 - 범용 PM 스킬 중앙 원본: `/Users/abyul/Desktop/project/codex-project-harness/skills/generic-pm/`
-- RVC 프로젝트 특화 스킬 원본: `.codex/skills/`
+- 프로젝트 로컬 스킬 wrapper 및 RVC 프로젝트 특화 스킬: `.codex/skills/`
+- 프로젝트 하네스 설정: `.codex-harness.yml`
 - 로컬 Codex 전역 설치 위치: `${CODEX_HOME:-$HOME/.codex}/skills`
 
-프로젝트 루트에서 Codex가 스킬을 자동 인식하지 못하는 환경이라면 범용 PM 스킬과 RVC 특화 스킬을 전역 스킬 디렉터리에 동기화한다.
+공유 범용 PM 스킬 원본은 중앙 하네스 저장소에만 둔다. 이 프로젝트의 범용 PM 스킬 파일은 중앙 원본 경로를 가리키는 얇은 wrapper이며, 다음 명령으로 최신 wrapper와 하네스 설정을 갱신한다.
 
 ```bash
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-cp -R /Users/abyul/Desktop/project/codex-project-harness/skills/generic-pm/* "${CODEX_HOME:-$HOME/.codex}/skills/"
-cp -R .codex/skills/* "${CODEX_HOME:-$HOME/.codex}/skills/"
+/Users/abyul/Desktop/project/codex-project-harness/installer/update.sh .
+./scripts/harness_status.sh --check
 ```
+
+프로젝트 루트에서 Codex가 스킬을 자동 인식하지 못하는 환경이라면 `.codex/skills/`의 wrapper와 프로젝트 특화 스킬을 전역 스킬 디렉터리에 동기화한다. 범용 PM 스킬의 실제 지침은 wrapper에 기록된 중앙 원본을 열어 따른다.
 
 ## 제공 스킬
 
@@ -104,3 +106,5 @@ python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_
 ```bash
 ./scripts/verify.sh
 ```
+
+`./scripts/verify.sh`는 중앙 하네스 공통 검사 후 프로젝트별 `./scripts/project_verify.sh`를 실행한다.

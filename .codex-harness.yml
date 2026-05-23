@@ -1,6 +1,12 @@
 harness:
   source: /Users/abyul/Desktop/project/codex-project-harness
-  version: local
+  version: 0.3.0
+  ci:
+    # local_path is for self-hosted runners that have harness.source.
+    # Use checkout with repository/ref for GitHub-hosted runners.
+    mode: local_path
+    repository: ""
+    ref: main
 
 modules:
   scripts: true
@@ -12,7 +18,36 @@ modules:
 project:
   name: rvc-vocal-to-voice-poc
   code_root: backend
-  verify_command: ./scripts/verify.sh
+  verify_command: ./scripts/project_verify.sh
+
+architecture:
+  python_source_roots:
+    - backend/src
+  forbidden_globals: []
+  forbidden_route_calls: []
+
+artifacts:
+  required: true
+  blocked_staged_suffixes:
+    - .wav
+    - .mp3
+    - .flac
+    - .ogg
+    - .m4a
+    - .png
+    - .jpg
+    - .jpeg
+    - .gif
+    - .webp
+    - .mp4
+    - .mov
+    - .avi
+    - .onnx
+    - .pt
+    - .pth
+    - .ckpt
+    - .safetensors
+    - .bin
 
 local_overrides:
   skills:
