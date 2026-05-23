@@ -22,12 +22,18 @@ cp -R .codex/skills/* "${CODEX_HOME:-$HOME/.codex}/skills/"
 
 ## 제공 스킬
 
-### 외부 PM 스킬
+### 범용 PM 스킬
 
+- `product-discovery-synthesis`: 리서치, 인터뷰, 피드백, 이해관계자 메모를 문제, 사용자, JTBD, 가정, 기회 영역으로 정리한다.
 - `prd-development`: 문제, 사용자, 솔루션, 성공 기준, 범위, 의존성, 리스크를 묶어 PRD를 작성한다.
   - 출처: `deanpeters/Product-Manager-Skills`, `skills/prd-development`
 - `deliver-user-stories`: PRD나 기능 설명을 사용자 스토리와 Given/When/Then 인수 기준으로 분해한다.
   - 출처: `product-on-purpose/pm-skills`, `skills/deliver-user-stories`
+- `roadmap-prioritization`: 기능 후보, backlog, MVP 범위, 로드맵 단계를 명시적 기준으로 우선순위화한다.
+- `release-readiness-review`: 기능, 마일스톤, MVP의 출시 준비 상태를 scope, acceptance criteria, QA, 운영, 위험 기준으로 점검한다.
+- `stakeholder-status-update`: 계획, 진행 상황, 검증 결과, 위험, 의사결정 사항을 이해관계자용 업데이트로 정리한다.
+
+현재 범용 PM 스킬은 제품 개발 흐름의 주요 산출물인 발견/리서치 정리, PRD, 사용자 스토리, 우선순위/로드맵, 출시 준비 점검, 이해관계자 커뮤니케이션을 포함한다. 더 세부적인 PM 스킬은 반복 산출물이 명확해질 때 추가한다.
 
 ### 프로젝트 특화 스킬
 
@@ -37,25 +43,35 @@ cp -R .codex/skills/* "${CODEX_HOME:-$HOME/.codex}/skills/"
 
 ## 추천 사용 흐름
 
-1. 제품 범위를 정리한다.
+1. 발견 내용과 문제를 정리한다.
+   - 예: `@product-discovery-synthesis 사용자 인터뷰 메모를 문제 테마, JTBD, 검증할 가정으로 정리해줘.`
+2. 제품 범위를 정리한다.
    - 예: `@rvc-product-scope planning/phase-1-requirements_ko.md를 읽고 Phase 1 범위가 아닌 항목과 누락된 사용자 흐름을 찾아줘.`
-2. PRD 구조를 보강한다.
+3. PRD 구조를 보강한다.
    - 예: `@prd-development planning/phase-1-requirements_ko.md를 기반으로 PRD에 부족한 문제 정의, 성공 지표, 의존성, 리스크를 제안해줘.`
-3. 권리와 정책 게이트를 점검한다.
+4. 권리와 정책 게이트를 점검한다.
    - 예: `@rvc-rights-policy-gates 동의 철회 후 모델 비활성화와 변환 차단 요구사항을 인수 기준으로 작성해줘.`
-4. 품질 기준을 테스트 가능하게 만든다.
+5. 품질 기준을 테스트 가능하게 만든다.
    - 예: `@rvc-quality-qc 변환 결과 피드백 항목을 Given/When/Then 기준으로 보강해줘.`
-5. 사용자 스토리로 분해한다.
+6. 사용자 스토리로 분해한다.
    - 예: `@deliver-user-stories 보이스 모델 학습 시나리오를 개발 가능한 사용자 스토리와 acceptance criteria로 나눠줘.`
+7. 로드맵과 MVP 우선순위를 정한다.
+   - 예: `@roadmap-prioritization Phase 1 후보 기능을 must/should/later로 나누고 판단 기준을 설명해줘.`
+8. 출시 준비 상태를 점검한다.
+   - 예: `@release-readiness-review Phase 1 MVP 출시 전 blocker, risk, follow-up을 정리해줘.`
+9. 이해관계자 업데이트를 작성한다.
+   - 예: `@stakeholder-status-update 현재 실행 계획과 검증 결과를 PM 주간 업데이트로 정리해줘.`
 
 ## 문서별 권장 스킬
 
-- `planning/mvp-roadmap_ko.md`: `rvc-product-scope`, `prd-development`
-- `planning/phase-1-requirements_ko.md`: `prd-development`, `deliver-user-stories`, `rvc-product-scope`
-- `planning/ia-roadmap_ko.md`: `rvc-product-scope`, `deliver-user-stories`
+- `planning/mvp-roadmap_ko.md`: `rvc-product-scope`, `roadmap-prioritization`, `prd-development`
+- `planning/phase-1-requirements_ko.md`: `prd-development`, `deliver-user-stories`, `rvc-product-scope`, `release-readiness-review`
+- `planning/ia-roadmap_ko.md`: `rvc-product-scope`, `deliver-user-stories`, `roadmap-prioritization`
+- `planning/service-domain-research_ko.md`: `product-discovery-synthesis`, `rvc-product-scope`
 - `docs/operations/privacy-consent-rights.md`: `rvc-rights-policy-gates`
 - `docs/quality/product-quality.md`: `rvc-quality-qc`
 - `docs/quality/voice-conversion-quality-evaluation.md`: `rvc-quality-qc`
+- `docs/exec-plans/active/`: `stakeholder-status-update`, `release-readiness-review`
 
 ## 사용 규칙
 
@@ -75,6 +91,10 @@ python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_
 python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" .codex/skills/rvc-quality-qc
 python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" .codex/skills/prd-development
 python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" .codex/skills/deliver-user-stories
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" .codex/skills/product-discovery-synthesis
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" .codex/skills/roadmap-prioritization
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" .codex/skills/release-readiness-review
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" .codex/skills/stakeholder-status-update
 ```
 
 저장소 전체 검증을 실행한다.
