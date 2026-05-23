@@ -19,6 +19,7 @@
 ## 엔지니어링
 
 - `engineering/architecture.md`: 현재 아키텍처, 목표 경계, 아키텍처 가드레일
+- `engineering/project-foundation.md`: FastAPI, 설정, DB, Alembic, 테스트 기본 구조
 - `engineering/interface-contracts.md`: 현재 인터페이스 계약 상태와 1단계 요구사항 대비 차이
 - `engineering/commit-automation.md`: 커밋 메시지, Git hook, 작업 브랜치 정책
 - `engineering/test-and-merge-automation.md`: 독립 테스트 담당과 자동 병합 정책
