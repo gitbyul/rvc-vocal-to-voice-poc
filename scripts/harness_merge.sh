@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."
 source_branch="${1:-$(git branch --show-current)}"
 main_branch="${2:-main}"
 created_source_worktree=""
+original_source_worktree=""
 
 cleanup() {
   if [ -n "$created_source_worktree" ] && [ -d "$created_source_worktree" ]; then
@@ -48,6 +49,7 @@ PY
 
 source_worktree="$(branch_worktree "$source_branch")"
 main_worktree="$(branch_worktree "$main_branch")"
+original_source_worktree="$source_worktree"
 
 if [ -z "$source_worktree" ]; then
   if ! git show-ref --verify --quiet "refs/heads/$source_branch"; then
@@ -91,5 +93,28 @@ python3 scripts/check_worktree_clean.py "$main_branch"
   fi
   ./scripts/verify.sh
 )
+
+if [ "$source_branch" != "$main_branch" ] && [ "$source_branch" != "main" ] && [ "$source_branch" != "master" ]; then
+  cd "$main_worktree"
+  cleanup_source_worktree="${original_source_worktree:-$created_source_worktree}"
+  if [ -n "$cleanup_source_worktree" ] && [ -d "$cleanup_source_worktree" ]; then
+    if git worktree remove "$cleanup_source_worktree"; then
+      echo "removed source worktree: $cleanup_source_worktree"
+      if [ "$cleanup_source_worktree" = "$created_source_worktree" ]; then
+        created_source_worktree=""
+      fi
+    else
+      echo "source worktree 자동 정리에 실패했습니다. 수동으로 확인하세요: git worktree remove \"$cleanup_source_worktree\""
+    fi
+  fi
+
+  if git show-ref --verify --quiet "refs/heads/$source_branch"; then
+    if git branch -d "$source_branch"; then
+      echo "deleted merged branch: $source_branch"
+    else
+      echo "병합된 브랜치 자동 삭제에 실패했습니다. 수동으로 확인하세요: git branch -d \"$source_branch\""
+    fi
+  fi
+fi
 
 echo "merged $source_branch into $main_branch"

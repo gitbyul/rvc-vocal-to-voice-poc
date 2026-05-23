@@ -113,3 +113,5 @@ Git worktree는 각 worktree마다 별도 index를 가진다. 작업 worktree에
 작업 worktree에 staged/unstaged/untracked 변경이 남아 있으면 병합은 차단된다.
 
 작업 브랜치가 별도 worktree에 checkout되어 있지 않은 경우 `harness_merge.sh`는 임시 source worktree를 만들어 검증할 수 있다. 다만 이 기능은 병합 fallback이며, 정상적인 시작 방식은 여전히 `start_codex_worktree.sh`로 작업별 worktree를 만드는 것이다.
+
+병합이 성공하면 `harness_merge.sh`가 source 작업 worktree와 병합된 source 브랜치를 자동으로 정리한다. 병합 이후에는 `main`의 커밋, completed 실행 계획, run artifact가 추적 근거가 되므로 병합된 작업 브랜치와 worktree를 장기간 남기지 않는다.

@@ -269,6 +269,7 @@ AI는 기본적으로 `main`에서 직접 작업하지 않는다. 권장 흐름�
 - completed 실행 계획에 구현 담당과 테스트 담당이 분리되어 있는지
 - 테스트 명령과 통과 결과가 실행 계획에 기록되어 있는지
 - `main` 병합 후 `./scripts/verify.sh`가 다시 통과하는지
+- 병합 성공 후 source 작업 worktree와 source 브랜치를 정리하는지
 
 현재 병합 방식은 `--ff-only`다. fast-forward가 불가능하면 수동으로 rebase 또는 PR 흐름을 선택한다.
 
@@ -277,6 +278,8 @@ AI는 기본적으로 `main`에서 직접 작업하지 않는다. 권장 흐름�
 작업 브랜치가 별도 worktree에 checkout되어 있지 않으면 `harness_merge.sh`는 `/private/tmp` 아래 임시 source worktree를 생성해 검증한 뒤 정리한다. 이 fallback은 이미 커밋된 작업 브랜치 검증을 돕기 위한 것이며, 새 작업을 같은 worktree에서 시작해도 된다는 의미가 아니다.
 
 Git worktree는 worktree별로 index가 분리된다. 따라서 작업 worktree에서 `git add`만 하고 커밋하지 않은 변경은 main worktree에서 보이지 않는다. 병합 전에는 작업 worktree에서 모든 변경을 커밋해야 하며, `harness_merge.sh`는 대상 브랜치 worktree의 staged/unstaged/untracked 변경을 검사한다.
+
+병합이 성공하면 하네스는 source 작업 worktree를 제거하고 병합된 source 브랜치를 `git branch -d`로 삭제한다. 브랜치 삭제가 필요한 기록은 커밋, completed 실행 계획, run artifact에 남긴다. 자동 정리에 실패하면 병합은 유지하고 수동 정리 명령을 출력한다.
 
 ## PR 하네스
 
