@@ -45,71 +45,29 @@ FastAPI를 1단계 구현 인터페이스로 선택할 경우, 공식 FastAPI의
 권장 초기 구조는 다음이다.
 
 ```text
-src/
-  rvc_vocal_to_voice/
-    __init__.py
-    main.py
-    app_factory.py
-    core/
+backend/
+  src/
+    rvc_vocal_to_voice/
       __init__.py
-      config.py
-      database.py
-      lifespan.py
-      errors.py
-    api/
-      __init__.py
-      router.py
-      dependencies.py
-      v1/
-        __init__.py
-        router.py
-        health.py
-        consents.py
-        voice_datasets.py
-        training_jobs.py
-        voice_models.py
-        input_audio.py
-        conversion_jobs.py
-        generated_audio.py
-        feedback.py
-        admin.py
-    schemas/
-      __init__.py
-      common.py
-      consents.py
-      voice_datasets.py
-      jobs.py
-      voice_models.py
-      audio.py
-      feedback.py
-    domain/
-      __init__.py
-      entities.py
-      enums.py
-      policies.py
-      errors.py
-    application/
-      __init__.py
-      services/
-      use_cases/
-    storage/
-      __init__.py
-      models/
-      repositories/
-      file_store.py
-    model_runtime/
-      __init__.py
-      rvc_runtime.py
-      vocal_separation.py
-      audio_probe.py
-alembic/
-  env.py
-  script.py.mako
-  versions/
-tests/
-  conftest.py
-  unit/
-  integration/
+      main.py
+      app_factory.py
+      core/
+      api/
+      schemas/
+      domain/
+      application/
+      storage/
+      model_runtime/
+  alembic/
+    env.py
+    script.py.mako
+    versions/
+  tests/
+    conftest.py
+    unit/
+    integration/
+  alembic.ini
+  pyproject.toml
 ```
 
 `main.py`는 `create_app()`을 가져와 ASGI 앱을 노출하는 얇은 진입점으로 둔다. `app_factory.py`는 FastAPI 인스턴스 생성, `lifespan` 연결, 최상위 router 등록을 담당한다. `api/`는 HTTP request/response, dependency wiring, OpenAPI tag만 다루며 장기 비즈니스 규칙을 담지 않는다.
@@ -152,7 +110,7 @@ DB 연결은 `core/database.py`에서 생성한다. SQLAlchemy 2.0 기준으로 
 
 ORM 모델은 `storage/models/`에 둔다. SQLAlchemy 2.0의 typed declarative mapping을 기준으로 `DeclarativeBase`, `Mapped`, `mapped_column`을 사용한다. 도메인 엔티티와 ORM 모델은 같은 객체로 시작하지 않는다. 초기에는 중복이 조금 생기더라도 API schema, domain entity, ORM model을 분리해 정책과 persistence가 서로 새지 않게 한다.
 
-Alembic은 저장소 루트의 `alembic/`과 `alembic.ini`를 기준으로 둔다. `alembic/env.py`는 애플리케이션의 `Base.metadata`를 `target_metadata`로 연결해 autogenerate를 사용할 수 있게 한다. database URL은 `alembic.ini`에 고정 secret으로 두지 않고 `Settings` 또는 환경 변수에서 읽도록 조정한다.
+Alembic은 제품 코드 루트인 `backend/alembic/`과 `backend/alembic.ini`를 기준으로 둔다. `backend/alembic/env.py`는 애플리케이션의 `Base.metadata`를 `target_metadata`로 연결해 autogenerate를 사용할 수 있게 한다. database URL은 `backend/alembic.ini`에 고정 secret으로 두지 않고 `Settings` 또는 환경 변수에서 읽도록 조정한다.
 
 원칙:
 
@@ -169,7 +127,7 @@ Alembic은 저장소 루트의 `alembic/`과 `alembic.ini`를 기준으로 둔�
 권장 구조:
 
 ```text
-tests/
+backend/tests/
   conftest.py
   unit/
     domain/
@@ -179,7 +137,7 @@ tests/
     storage/
 ```
 
-`tests/conftest.py`는 다음 fixture를 제공한다.
+`backend/tests/conftest.py`는 다음 fixture를 제공한다.
 
 - test settings
 - FastAPI app 또는 client

@@ -21,6 +21,8 @@
 - `python3 scripts/check_pr_plan.py --base main --branch <작업-브랜치>`
 - `python3 scripts/check_test_handoff.py --base main --branch <작업-브랜치>`
 - `python3 -m py_compile scripts/check_commit_message.py scripts/check_commit_ready.py scripts/check_git_hooks.py scripts/check_development_docs.py`
+- `find backend/src backend/tests backend/alembic -name '*.py' -print0 | xargs -0 python3 -m py_compile`
+- `cd backend && python3 -m pytest`
 
 커밋 시 추가로 실행되는 검사:
 

@@ -2,7 +2,7 @@
 
 ## 상태
 
-초기 구현 기준. 실제 제품 구현 파일의 기본 골격은 `src/rvc_vocal_to_voice/`, `alembic/`, `tests/`, `pyproject.toml`에 생성되어 있다.
+초기 구현 기준. 실제 제품 구현 파일의 기본 골격은 `backend/` 아래에 생성되어 있다.
 
 이 문서는 FastAPI 기반 RVC Vocal To Voice POC를 구현할 때 사용할 프로젝트 기본 구조를 정의한다. 기준은 `docs/engineering/architecture.md`의 계층 경계와 `planning/phase-1-requirements_ko.md`의 Phase 1 워크플로다.
 
@@ -18,102 +18,37 @@
 초기 구현 파일 구조는 다음이다.
 
 ```text
-src/
-  rvc_vocal_to_voice/
-    __init__.py
-    main.py
-    app_factory.py
-    core/
+backend/
+  src/
+    rvc_vocal_to_voice/
       __init__.py
-      config.py
-      database.py
-      lifespan.py
-      errors.py
-    api/
-      __init__.py
-      router.py
-      dependencies.py
-      v1/
-        __init__.py
-        router.py
-        health.py
-        consents.py
-        voice_datasets.py
-        training_jobs.py
-        voice_models.py
-        input_audio.py
-        separation_jobs.py
-        conversion_jobs.py
-        generated_audio.py
-        feedback.py
-        admin.py
-    schemas/
-      __init__.py
-      common.py
-      consents.py
-      voice_datasets.py
-      jobs.py
-      voice_models.py
-      audio.py
-      feedback.py
-    domain/
-      __init__.py
-      entities.py
-      enums.py
-      policies.py
-      errors.py
-    application/
-      __init__.py
-      services/
-        consent_service.py
-        voice_dataset_service.py
-        training_service.py
-        conversion_service.py
-        audit_service.py
-      use_cases/
-        create_training_job.py
-        create_conversion_job.py
-        submit_feedback.py
-    storage/
-      __init__.py
-      models/
-        __init__.py
-        base.py
-        consent.py
-        voice_dataset.py
-        job.py
-        voice_model.py
-        artifact.py
-        audit_event.py
-      repositories/
-        __init__.py
-        consents.py
-        voice_datasets.py
-        jobs.py
-        voice_models.py
-        artifacts.py
-        audit_events.py
-      file_store.py
-    model_runtime/
-      __init__.py
-      rvc_runtime.py
-      vocal_separation.py
-      audio_probe.py
-alembic/
-  env.py
-  script.py.mako
-  versions/
-tests/
-  conftest.py
-  unit/
-    domain/
-    application/
-  integration/
-    api/
-    storage/
+      main.py
+      app_factory.py
+      core/
+      api/
+      schemas/
+      domain/
+      application/
+      storage/
+      model_runtime/
+  alembic/
+    env.py
+    script.py.mako
+    versions/
+  tests/
+    conftest.py
+    unit/
+      domain/
+      application/
+    integration/
+      api/
+      storage/
+  alembic.ini
+  pyproject.toml
+  var/
 ```
 
-루트에는 패키지와 개발 의존성을 선언하는 `pyproject.toml`, Alembic 설정 파일인 `alembic.ini`를 둔다. 기본 로컬 DB와 storage 산출물은 `var/` 아래에 생성하되, `.gitignore`로 런타임 산출물을 제외하고 `var/.gitkeep`만 추적한다.
+저장소 루트에는 안내용 `README.md`, 하네스 스크립트, 문서, 기획 문서를 둔다. 패키지와 개발 의존성을 선언하는 `pyproject.toml`, Alembic 설정 파일인 `alembic.ini`, 기본 로컬 DB와 storage 산출물 위치인 `var/`는 `backend/` 아래에 둔다. `.gitignore`는 `backend/var/.gitkeep`만 추적하고 런타임 산출물은 제외한다.
 
 현재 구현 범위:
 
@@ -127,7 +62,7 @@ tests/
 
 ## FastAPI 앱 구조
 
-`src/rvc_vocal_to_voice/main.py`는 ASGI 앱만 노출한다.
+`backend/src/rvc_vocal_to_voice/main.py`는 ASGI 앱만 노출한다.
 
 ```python
 from rvc_vocal_to_voice.app_factory import create_app
@@ -226,11 +161,11 @@ storage/models/audit_event.py
 
 ## Alembic
 
-Alembic은 저장소 루트에 둔다.
+Alembic은 `backend/`에 둔다.
 
 ```text
-alembic.ini
-alembic/
+backend/alembic.ini
+backend/alembic/
   env.py
   script.py.mako
   versions/
@@ -238,8 +173,8 @@ alembic/
 
 원칙:
 
-- `alembic/env.py`는 `storage.models.base.Base.metadata`를 `target_metadata`로 연결한다.
-- database URL은 `alembic.ini`에 secret으로 고정하지 않고 환경 변수 또는 `Settings`에서 읽는다.
+- `backend/alembic/env.py`는 `storage.models.base.Base.metadata`를 `target_metadata`로 연결한다.
+- database URL은 `backend/alembic.ini`에 secret으로 고정하지 않고 환경 변수 또는 `Settings`에서 읽는다.
 - 모든 영속 schema 변경은 Alembic revision으로 남긴다.
 - autogenerate 결과는 사람이 검토한 뒤 반영한다.
 - enum, index, unique constraint, foreign key, nullable 변경을 반드시 확인한다.
@@ -249,7 +184,7 @@ alembic/
 테스트는 pytest를 기준으로 한다.
 
 ```text
-tests/
+backend/tests/
   conftest.py
   unit/
     domain/
@@ -259,7 +194,7 @@ tests/
     storage/
 ```
 
-`tests/conftest.py`의 기본 fixture:
+`backend/tests/conftest.py`의 기본 fixture:
 
 - test settings
 - FastAPI app
@@ -284,7 +219,7 @@ tests/
 프로젝트 기본 구조를 실제 코드로 생성할 때는 다음 순서를 따른다.
 
 1. `docs/exec-plans/active/`에 실행 계획을 만든다.
-2. `영향 파일`에 `src/**`, `tests/**`, `alembic/**`, `pyproject.toml`, `.env.example` 등 변경 범위를 명시한다.
+2. `영향 파일`에 `backend/src/**`, `backend/tests/**`, `backend/alembic/**`, `backend/pyproject.toml`, `.env.example` 등 변경 범위를 명시한다.
 3. `artifacts/runs/**/run.md` 실행 기록을 연결한다.
 4. 실제 모델 다운로드, GPU 실행, 외부 DB 연결을 기본 검증에 넣지 않는다.
 5. `./scripts/verify.sh`가 통과해야 한다.
@@ -295,7 +230,7 @@ tests/
 
 프로젝트 기본 구조 구현은 다음을 만족해야 한다.
 
-- `src/rvc_vocal_to_voice/main.py`에서 ASGI app을 import할 수 있다.
+- `backend/src/rvc_vocal_to_voice/main.py`에서 ASGI app을 import할 수 있다.
 - `/api/v1/health` 또는 동등한 health endpoint가 테스트 가능하다.
 - `Settings`를 테스트에서 override할 수 있다.
 - DB session dependency를 테스트 DB로 교체할 수 있다.
@@ -315,7 +250,9 @@ tests/
 구현이 추가된 뒤 예상 검증:
 
 ```bash
+cd backend
 python -m pytest
+cd ..
 ./scripts/verify.sh
 ```
 

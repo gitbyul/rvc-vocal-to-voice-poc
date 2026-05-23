@@ -79,6 +79,10 @@ class MainVisitor(ast.NodeVisitor):
         return isinstance(func, ast.Attribute) and func.attr in {"get", "post", "put", "patch", "delete"}
 
 def source_files() -> list[Path]:
+    backend_src = ROOT / "backend" / "src"
+    if backend_src.is_dir():
+        return sorted(backend_src.rglob("*.py"))
+
     ignored_roots = {"scripts", "tests"}
     files: list[Path] = []
     for path in ROOT.rglob("*.py"):

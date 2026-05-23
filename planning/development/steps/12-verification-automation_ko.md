@@ -51,6 +51,5 @@ gpu smoke
 ```bash
 ./scripts/verify.sh
 pytest
-RUN_GPU_TESTS=1 pytest tests/gpu
+RUN_GPU_TESTS=1 pytest backend/tests/gpu
 ```
-

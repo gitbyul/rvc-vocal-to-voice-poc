@@ -70,11 +70,11 @@ GUI 기반 UVR, Demucs, RVC WebUI 사용 흐름을 서버 환경에서 자동화
 
 향후 구현 작업 예상 범위:
 
-- `src/**`
-- `tests/**`
+- `backend/src/**`
+- `backend/tests/**`
 - `scripts/**`
 - `docker/**`
-- `pyproject.toml`
+- `backend/pyproject.toml`
 - `requirements.txt`
 - `.env.example`
 
@@ -948,7 +948,7 @@ rg -n "RVC|Demucs|UVR|Celery|GPU" docs/exec-plans/active/0003-vocal-to-voice-bac
 ```bash
 ./scripts/verify.sh
 pytest
-RUN_GPU_TESTS=1 pytest tests/gpu
+RUN_GPU_TESTS=1 pytest backend/tests/gpu
 ```
 
 GPU 운영 검증:
