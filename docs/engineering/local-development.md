@@ -46,17 +46,23 @@ hook을 설치하지 않으면 직접 `git commit`을 실행할 때 커밋 전 �
 
 ## 작업 worktree 생성
 
-`main` 직접 작업을 피하려면 다음 명령으로 별도 worktree를 만든다.
+`main` 직접 작업을 피하려면 현재 작업 내용을 기준으로 브랜치 이름을 정하고 별도 worktree를 만든다. 브랜치 이름은 `docs/branch-naming-policy`, `feat/voice-sample-upload`, `fix/consent-audit-check`처럼 `<kind>/<work-slug>` 형식을 따른다. 상세 규칙은 `docs/engineering/commit-automation.md`의 작업 브랜치 명명 규칙을 따른다.
 
 ```bash
-./scripts/create_worktree.sh feat/rvc-upload
+./scripts/create_worktree.sh feat/voice-sample-upload
+```
+
+작업 시작 자동화를 사용할 때도 작업 성격이 명확하면 두 번째 인자로 브랜치 이름을 지정한다.
+
+```bash
+./scripts/start_task.sh "브랜치 명명 규칙 문서화" docs/branch-naming-policy
 ```
 
 ## 커밋 절차
 
 기본 흐름:
 
-1. 작업 브랜치 또는 worktree를 만든다.
+1. 현재 작업 내용을 기준으로 이름을 정한 작업 브랜치 또는 worktree를 만든다.
 2. `docs/exec-plans/active/`에 실행 계획을 작성하고 `영향 파일` 범위를 적는다.
 3. 구현 또는 문서 변경을 수행한다.
 4. 커밋할 변경만 스테이징한다.

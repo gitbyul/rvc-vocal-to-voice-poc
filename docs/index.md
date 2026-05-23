@@ -8,6 +8,7 @@
 - MVP 로드맵: `../planning/mvp-roadmap_ko.md`
 - 1단계 요구사항: `../planning/phase-1-requirements_ko.md`
 - IA 로드맵: `../planning/ia-roadmap_ko.md`
+- 서비스 도메인 조사: `../planning/service-domain-research_ko.md`
 - 모델/기술 후보 조사는 `planning/index.md`에 등록된 최신 기획 문서를 따른다.
 - 개발 실행 문서 지도: `../planning/development/index.md`
 - Vocal To Voice 시스템 설명: `../planning/development/vocal-to-voice-system-guide_ko.md`

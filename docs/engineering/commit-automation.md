@@ -50,7 +50,7 @@ BREAKING CHANGE: 기존 수동 커밋 흐름은 하네스 검증을 통과해야
 
 ## 기본 커밋 흐름
 
-1. 작업 브랜치 또는 Git worktree에서 작업한다.
+1. 현재 작업 내용을 기준으로 작업 브랜치 이름을 정하고, 작업 브랜치 또는 Git worktree에서 작업한다.
 2. `docs/exec-plans/active/`에 실행 계획을 둔다.
 3. 실행 계획의 `영향 파일` 섹션에 변경 가능한 파일 범위를 적는다.
 4. 변경을 스테이징한다.
@@ -58,6 +58,38 @@ BREAKING CHANGE: 기존 수동 커밋 흐름은 하네스 검증을 통과해야
 6. `./scripts/harness_commit.sh "<커밋 메시지>"`를 실행한다.
 7. 스크립트가 커밋 메시지, 브랜치 정책, 활성 계획, 영향 파일 범위, 기본 검증을 확인한다.
 8. 모든 검증이 통과하면 커밋한다.
+
+## 작업 브랜치 명명 규칙
+
+작업 브랜치 이름은 현재 작업의 목적을 드러내야 한다. `temp`, `test`, `work`, `ai`, `wip`처럼 내용이 없는 이름은 사용하지 않는다.
+
+형식:
+
+```text
+<kind>/<work-slug>
+```
+
+- `kind`는 변경 성격에 맞춰 `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci` 중 하나를 우선 사용한다.
+- `work-slug`는 현재 작업 제목이나 실행 계획 목표를 영어 소문자 kebab-case로 요약한다.
+- 브랜치 이름은 가능하면 2~6개 단어로 유지한다.
+- 같은 목적의 후속 작업은 기존 브랜치를 재사용하고, 목적이 달라지면 새 브랜치를 만든다.
+- `main`, `master`, 릴리스 브랜치, 원격 보호 브랜치 이름은 작업 브랜치로 사용하지 않는다.
+
+예시:
+
+```text
+docs/branch-naming-policy
+feat/voice-sample-upload
+fix/consent-audit-check
+test/model-job-handoff
+chore/update-harness-scripts
+```
+
+`./scripts/start_task.sh`는 기본적으로 작업 이름을 slug로 바꿔 `task/<slug>` 브랜치를 만든다. 작업 성격이 명확하면 두 번째 인자로 명명 규칙을 따르는 브랜치 이름을 넘긴다.
+
+```bash
+./scripts/start_task.sh "브랜치 명명 규칙 문서화" docs/branch-naming-policy
+```
 
 ## Git hook
 
@@ -91,13 +123,13 @@ python3 scripts/check_git_hooks.py --installed
 `main` 직접 작업을 피하려면 다음 명령으로 별도 작업 공간을 만든다.
 
 ```bash
-./scripts/create_worktree.sh feat/rvc-upload
+./scripts/create_worktree.sh feat/voice-sample-upload
 ```
 
 두 번째 인자로 원하는 경로를 지정할 수 있다.
 
 ```bash
-./scripts/create_worktree.sh feat/rvc-upload ../rvc-feat-upload
+./scripts/create_worktree.sh docs/branch-naming-policy ../rvc-docs-branch-naming
 ```
 
 ## 작업 시작과 종료 자동화
