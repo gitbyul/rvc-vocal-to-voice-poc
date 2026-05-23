@@ -48,6 +48,17 @@
 7. 병합 스크립트가 독립 테스트 증거, 기본 검증, clean worktree를 확인한다.
 8. `main` 병합 후 다시 기본 검증을 실행한다.
 
+Codex worktree 작업은 다음 단축 흐름을 사용할 수 있다.
+
+```bash
+./scripts/start_codex_worktree.sh "작업 이름" chore/work-slug
+cd ../rvc-vocal-to-voice-poc-chore-work-slug
+# 구현, 테스트 담당 기록, 검증 결과 기록
+./scripts/finish_codex_worktree_task.sh "chore(harness): 한국어 커밋 설명"
+```
+
+단축 흐름도 독립 테스트 증거와 completed 실행 계획 요구사항을 우회하지 않는다. `main` worktree가 깨끗하지 않거나 fast-forward 병합이 불가능하면 자동 병합은 실패한다.
+
 ## 도구
 
 독립 테스트 증거 확인:

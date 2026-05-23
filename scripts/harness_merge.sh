@@ -18,16 +18,13 @@ case "$source_branch" in
     ;;
 esac
 
-if ! git diff --quiet || ! git diff --cached --quiet || [ -n "$(git ls-files --others --exclude-standard)" ]; then
-  echo "현재 worktree가 깨끗해야 합니다."
-  exit 1
-fi
-
-source_worktree="$(python3 - <<PY
+branch_worktree() {
+  local branch="$1"
+  python3 - "$branch" <<'PY'
 import subprocess
-from pathlib import Path
-root = Path.cwd()
-target = "$source_branch"
+import sys
+
+target = sys.argv[1]
 output = subprocess.check_output(["git", "worktree", "list", "--porcelain"], text=True)
 path = None
 found = None
@@ -37,11 +34,25 @@ for line in output.splitlines():
     elif line == f"branch refs/heads/{target}" and path:
         found = path
         break
-print(found or str(root))
+print(found or "")
 PY
-)"
+}
+
+source_worktree="$(branch_worktree "$source_branch")"
+main_worktree="$(branch_worktree "$main_branch")"
+
+if [ -z "$source_worktree" ]; then
+  echo "작업 브랜치가 checkout된 worktree를 찾지 못했습니다: $source_branch"
+  exit 1
+fi
+
+if [ -z "$main_worktree" ]; then
+  echo "main worktree를 찾지 못했습니다: $main_branch"
+  exit 1
+fi
 
 python3 scripts/check_worktree_clean.py "$source_branch"
+python3 scripts/check_worktree_clean.py "$main_branch"
 
 (
   cd "$source_worktree"
@@ -50,8 +61,11 @@ python3 scripts/check_worktree_clean.py "$source_branch"
   python3 scripts/check_test_handoff.py --base "$main_branch" --branch "$source_branch"
 )
 
-git switch "$main_branch"
-git merge --ff-only "$source_branch"
-./scripts/verify.sh
+(
+  cd "$main_worktree"
+  git switch "$main_branch"
+  git merge --ff-only "$source_branch"
+  ./scripts/verify.sh
+)
 
 echo "merged $source_branch into $main_branch"

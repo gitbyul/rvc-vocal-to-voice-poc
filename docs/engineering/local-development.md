@@ -58,6 +58,14 @@ hook을 설치하지 않으면 직접 `git commit`을 실행할 때 커밋 전 �
 ./scripts/start_task.sh "브랜치 명명 규칙 문서화" docs/branch-naming-policy
 ```
 
+Codex가 새 작업을 시작할 때는 worktree와 실행 계획을 함께 만드는 래퍼를 우선 사용한다.
+
+```bash
+./scripts/start_codex_worktree.sh "보컬 업로드 API 추가" feat/vocal-upload
+```
+
+명령이 성공하면 출력된 경로로 이동해 작업한다.
+
 ## 커밋 절차
 
 기본 흐름:
@@ -69,6 +77,16 @@ hook을 설치하지 않으면 직접 `git commit`을 실행할 때 커밋 전 �
 5. unstaged 또는 untracked 변경은 별도 보관하거나 모두 스테이징한다.
 6. `./scripts/verify.sh`를 실행한다.
 7. `./scripts/harness_commit.sh "docs(scope): 한국어 설명"`으로 커밋한다.
+
+Codex worktree에서는 완료 래퍼를 사용할 수 있다.
+
+```bash
+./scripts/finish_codex_worktree_task.sh "feat(api): 보컬 업로드 API를 추가"
+```
+
+이 명령은 `finish_task.sh`, `git add -A`, `harness_commit.sh`, `harness_merge.sh`를 순서대로 실행한다. 병합 대상 `main` worktree가 깨끗하지 않거나 검증이 실패하면 중단한다.
+
+활성 실행 계획이 여러 개 있으면 완료할 계획 경로를 두 번째 인자로 넘긴다.
 
 본문이나 푸터가 필요한 경우:
 

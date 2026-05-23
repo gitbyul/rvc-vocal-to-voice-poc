@@ -46,6 +46,15 @@ def staged_completed_plans(files: list[str]) -> list[str]:
     ]
 
 
+def staged_plan_paths(files: list[str]) -> list[Path]:
+    plan_files = [
+        file
+        for file in files
+        if file.startswith("docs/exec-plans/") and file.endswith(".md")
+    ]
+    return [ROOT / file for file in plan_files if (ROOT / file).is_file()]
+
+
 def bypass_requested() -> bool:
     return any(
         os.environ.get(name) == "1"
@@ -148,14 +157,17 @@ def main() -> int:
             "HARNESS_ALLOW_NO_PLAN=1로 명시적으로 우회하세요."
         )
 
-    if plans:
-        missing_patterns = [str(plan.relative_to(ROOT)) for plan in plans if not plan_file_patterns(plan)]
+    scope_plans = staged_plan_paths(files) or plans
+    if scope_plans:
+        missing_patterns = [
+            str(plan.relative_to(ROOT)) for plan in scope_plans if not plan_file_patterns(plan)
+        ]
         if missing_patterns:
             errors.append(
                 "활성 실행 계획에는 '영향 파일' 또는 '변경 범위' 섹션이 필요합니다: "
                 + ", ".join(missing_patterns)
             )
-        outside = staged_files_outside_plan(files, plans)
+        outside = staged_files_outside_plan(files, scope_plans)
         if outside:
             errors.append("실행 계획의 영향 파일 범위를 벗어난 staged 변경이 있습니다.")
             for file in outside[:10]:

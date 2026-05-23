@@ -5,7 +5,14 @@ cd "$(dirname "$0")/.."
 
 plan="${1:-}"
 if [ -z "$plan" ]; then
-  plan="$(find docs/exec-plans/active -maxdepth 1 -type f -name '*.md' | sort | head -n 1)"
+  mapfile -t active_plans < <(find docs/exec-plans/active -maxdepth 1 -type f -name '*.md' | sort)
+  if [ "${#active_plans[@]}" -ne 1 ]; then
+    echo "완료할 활성 실행 계획을 하나로 특정할 수 없습니다."
+    echo "usage: ./scripts/finish_task.sh docs/exec-plans/active/<plan>.md"
+    printf 'active plan: %s\n' "${active_plans[@]}"
+    exit 1
+  fi
+  plan="${active_plans[0]}"
 fi
 
 if [ -z "$plan" ] || [ ! -f "$plan" ]; then

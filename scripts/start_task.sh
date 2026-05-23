@@ -69,6 +69,24 @@ cat > "$plan" <<EOF
 ./scripts/verify.sh
 \`\`\`
 
+## 구현 담당
+
+- Implementation Agent: Codex
+
+## 테스트 담당
+
+- Test Agent: 미정
+
+## 테스트 명령
+
+\`\`\`bash
+./scripts/verify.sh
+\`\`\`
+
+## 테스트 검증 결과
+
+- 미완료
+
 ## 결정 기록
 
 - 

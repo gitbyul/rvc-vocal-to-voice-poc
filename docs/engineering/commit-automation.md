@@ -56,7 +56,7 @@ BREAKING CHANGE: 기존 수동 커밋 흐름은 하네스 검증을 통과해야
 4. 변경을 스테이징한다.
 5. unstaged 또는 untracked 변경이 남아 있지 않은지 확인한다.
 6. `./scripts/harness_commit.sh "<커밋 메시지>"`를 실행한다.
-7. 스크립트가 커밋 메시지, 브랜치 정책, 활성 계획, 영향 파일 범위, 기본 검증을 확인한다.
+7. 스크립트가 커밋 메시지, 브랜치 정책, 실행 계획, 영향 파일 범위, 기본 검증을 확인한다.
 8. 모든 검증이 통과하면 커밋한다.
 
 ## 작업 브랜치 명명 규칙
@@ -90,6 +90,8 @@ chore/update-harness-scripts
 ```bash
 ./scripts/start_task.sh "브랜치 명명 규칙 문서화" docs/branch-naming-policy
 ```
+
+영향 파일 범위는 staged 된 실행 계획을 우선 근거로 삼는다. 실행 계획 완료 커밋처럼 `docs/exec-plans/completed/*.md`가 staged 된 경우에는 해당 완료 계획의 `영향 파일` 섹션을 사용한다. staged 된 실행 계획이 없으면 현재 active 실행 계획을 사용한다.
 
 ## Git hook
 
@@ -132,6 +134,20 @@ python3 scripts/check_git_hooks.py --installed
 ./scripts/create_worktree.sh docs/branch-naming-policy ../rvc-docs-branch-naming
 ```
 
+Codex 작업은 worktree 생성과 실행 계획 생성을 한 번에 묶은 명령을 기본으로 사용한다.
+
+```bash
+./scripts/start_codex_worktree.sh "작업 이름" chore/work-slug
+```
+
+세 번째 인자로 worktree 경로를 지정할 수 있다.
+
+```bash
+./scripts/start_codex_worktree.sh "작업 이름" chore/work-slug ../rvc-work-slug
+```
+
+이 명령은 현재 `main` 또는 `master` worktree가 깨끗할 때만 새 worktree를 만든다. 이미 진행 중인 변경이 있으면 먼저 커밋하거나 별도 worktree에서 작업을 시작한다.
+
 ## 작업 시작과 종료 자동화
 
 작업 시작:
@@ -149,6 +165,31 @@ python3 scripts/check_git_hooks.py --installed
 ```
 
 이 명령은 기본 검증을 실행하고, 연결된 `run.md`의 검증 결과를 갱신한 뒤 실행 계획을 `completed/`로 이동한다.
+
+활성 실행 계획이 여러 개 있으면 완료할 계획 경로를 명시한다.
+
+```bash
+./scripts/finish_task.sh docs/exec-plans/active/20260523-work.md
+```
+
+Codex worktree 작업을 끝낼 때는 다음 명령으로 검증, 실행 계획 완료, 전체 스테이징, 하네스 커밋, `main` 병합을 한 번에 수행한다.
+
+```bash
+./scripts/finish_codex_worktree_task.sh "docs(harness): 한국어 커밋 설명"
+```
+
+두 번째 인자로 완료할 실행 계획을, 세 번째 인자로 병합 대상 브랜치를 지정할 수 있다.
+
+```bash
+./scripts/finish_codex_worktree_task.sh \
+  "chore(harness): 작업 자동화 흐름을 개선" \
+  docs/exec-plans/active/20260523-work.md \
+  main
+```
+
+자동 완료 명령은 작업 브랜치 또는 작업 worktree에서만 실행한다. `main` worktree가 깨끗하지 않거나 병합 전후 검증이 실패하면 병합을 중단한다.
+
+활성 실행 계획이 여러 개 있으면 두 번째 인자로 계획 경로를 반드시 지정해야 한다.
 
 ## 우회 규칙
 
@@ -199,7 +240,7 @@ AI는 기본적으로 `main`에서 직접 작업하지 않는다. 권장 흐름�
 
 병합 스크립트는 다음을 확인한다.
 
-- 현재 worktree와 작업 브랜치가 checkout된 worktree가 모두 깨끗한지
+- `main` worktree와 작업 브랜치가 checkout된 worktree가 모두 깨끗한지
 - 작업 브랜치 worktree에 staged/unstaged/untracked 변경이 남아 있지 않은지
 - 작업 브랜치에서 `./scripts/verify.sh`가 통과하는지
 - PR 또는 병합 범위에 completed 실행 계획이 있는지
@@ -209,6 +250,8 @@ AI는 기본적으로 `main`에서 직접 작업하지 않는다. 권장 흐름�
 - `main` 병합 후 `./scripts/verify.sh`가 다시 통과하는지
 
 현재 병합 방식은 `--ff-only`다. fast-forward가 불가능하면 수동으로 rebase 또는 PR 흐름을 선택한다.
+
+`harness_merge.sh`는 `main` worktree 또는 작업 worktree 어느 쪽에서 실행해도 된다. 스크립트는 `git worktree list`를 기준으로 `main`과 작업 브랜치의 worktree를 찾아 각각 검증한다.
 
 Git worktree는 worktree별로 index가 분리된다. 따라서 작업 worktree에서 `git add`만 하고 커밋하지 않은 변경은 main worktree에서 보이지 않는다. 병합 전에는 작업 worktree에서 모든 변경을 커밋해야 하며, `harness_merge.sh`는 대상 브랜치 worktree의 staged/unstaged/untracked 변경을 검사한다.
 
