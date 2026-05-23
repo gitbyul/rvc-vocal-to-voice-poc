@@ -1,0 +1,4 @@
+interface:
+  display_name: "RVC Rights Policy Gates"
+  short_description: "Review consent, rights, and policy gate requirements."
+  default_prompt: "Use $rvc-rights-policy-gates to review or improve consent, rights, withdrawal, and audit policy flows."
